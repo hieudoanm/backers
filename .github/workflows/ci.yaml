@@ -92,6 +92,22 @@ jobs:
       - name: Run Rust tests
         run: cargo test --workspace
 
+  cli-audit:
+    name: CLI - Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Audit dependencies
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
   cli-build:
     name: CLI - Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
