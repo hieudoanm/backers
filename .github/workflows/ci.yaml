@@ -95,6 +95,9 @@ jobs:
   cli-audit:
     name: CLI - Audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
 
     steps:
       - name: Checkout repository

@@ -1,0 +1,5 @@
+[advisories]
+# Unmaintained upstream crates with no maintained drop-in replacement.
+# - chrono: used pervasively for date/time; migration to jiff/time tracked separately.
+# - paste: transitive proc-macro dep of ravif -> image (build-time only).
+ignore = ["RUSTSEC-2026-0543", "RUSTSEC-2024-0436"]
