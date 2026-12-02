@@ -1,13 +1,9 @@
 # AGENTS.md — backers landing page
 
-Guidance for AI agents working on the landing page (`packages/landing`). See the
-root [`AGENTS.md`](../../AGENTS.md) for repository-wide conventions.
-
-## Overview
-
 Next.js 16 (App Router) static-export site + Tailwind CSS v4, deployed to GitHub
 Pages at `https://hieudoanm.github.io/backers` (project site —
-`basePath: "/backers"`).
+`basePath: "/backers"`). See the root [`AGENTS.md`](../../AGENTS.md) for
+repository-wide conventions.
 
 ## Layout
 
@@ -39,7 +35,6 @@ pnpm run build   # static export → out/ (uploaded to Pages by CI)
   link in `index.html`; mono stack
   `ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace`. Tokens:
   `--font-sans` / `--font-mono`. Do not add other typefaces.
-
 - **Keep `output: "export"`** — the site must build to static HTML; no server
   features, no API routes, no `next/image` optimization.
 - **`basePath`/`assetPrefix` are `/backers`.** `next/link` and metadata get it
@@ -59,6 +54,11 @@ pnpm run build   # static export → out/ (uploaded to Pages by CI)
   changes.
 - **Deploy:** CI builds `out/` and uploads via `upload-pages-artifact` +
   `deploy-pages` (see `.github/workflows/ci.yaml`, `pages` job).
+
+## Validation
+
+- `pnpm run build` produces the static export CI deploys; run
+  `pnpm run lint`/`typecheck` where configured.
 
 ## Footer
 

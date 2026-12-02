@@ -5,39 +5,7 @@ via the `#[wasm_bindgen]` facade in `src/js.rs` + `package.json`
 (`wasm-pack build` → `pkg/`). It replaced the former TypeScript SDK in
 `packages/sdk` (deleted); keep the JS facade API-compatible (`bz.auth.login`,
 `bz.collection(name)`, `bz.realtime.onMessage`, …) when the HTTP API or
-realtime protocol changes.
-
-## What this is
-
-Async client covering the whole `/api/*` surface: auth (register, login,
-MFA/TOTP, refresh, OTP, OAuth URL, anonymous), collections + records
-(filter/sort/expand/search), file buckets (multipart upload, download URLs,
-file tokens), feature flags, edge functions, batch, and the `/ws` realtime
-protocol (record events + presence).
-
-## Dual-target
-
-The crate compiles on **native** and **`wasm32-unknown-unknown`**:
-
-- Native (`cfg(not(target_arch = "wasm32"))`): `reqwest` for HTTP,
-  `tokio-tungstenite` for `/ws`. Needs a Tokio runtime.
-- WASM: `web-sys` `fetch`/`WebSocket` — runs on Node ≥22 and browsers.
-  Transport lives in `src/http/transport_{native,wasm}.rs`; realtime in
-  `src/realtime/{native,wasm}.rs`.
-
-Verify both:
-
-```bash
-cargo check -p backers-sdk
-cargo check -p backers-sdk --target wasm32-unknown-unknown
-cargo test -p backers-sdk   # native only (tests are cfg'd out on wasm)
-```
-
-JS consumers use the generated `pkg/` bundle (`wasm-pack --target bundler`
-for Next.js/Vite, `--target nodejs` for plain Node ≥22). The facade lives in
-`src/js.rs` and is `#[cfg(target_arch = "wasm32")]`-gated; verify it with
-`wasm-bindgen --target nodejs` smoke tests or `pnpm --filter @backers/app
-build`.
+realtime protocol changes. See the root [`AGENTS.md`](../../AGENTS.md).
 
 ## Layout
 
@@ -58,8 +26,30 @@ build`.
 | `src/js.rs`            | `#[wasm_bindgen]` JS facade — `Backers`, `AuthJs`, `CollectionJs`, `FilesJs`, `FlagsJs`, `FunctionsJs`, `RealtimeJs`, `HttpJs` (wasm32 only) |
 | `tests/client.rs`      | integration tests vs a canned TCP HTTP server (native only)                                                                                  |
 
+## Commands
+
+```bash
+cargo check -p backers-sdk
+cargo check -p backers-sdk --target wasm32-unknown-unknown
+cargo test -p backers-sdk   # native only (tests are cfg'd out on wasm)
+```
+
 ## Conventions
 
+- Async client covering the whole `/api/*` surface: auth (register, login,
+  MFA/TOTP, refresh, OTP, OAuth URL, anonymous), collections + records
+  (filter/sort/expand/search), file buckets (multipart upload, download URLs,
+  file tokens), feature flags, edge functions, batch, and the `/ws` realtime
+  protocol (record events + presence).
+- **Dual-target:** native uses `reqwest` + `tokio-tungstenite` (needs a Tokio
+  runtime); WASM uses `web-sys` `fetch`/`WebSocket` (Node ≥22 and browsers).
+  Transport lives in `src/http/transport_{native,wasm}.rs`; realtime in
+  `src/realtime/{native,wasm}.rs`.
+- JS consumers use the generated `pkg/` bundle (`wasm-pack --target bundler`
+  for Next.js/Vite, `--target nodejs` for plain Node ≥22). The facade lives in
+  `src/js.rs` and is `#[cfg(target_arch = "wasm32")]`-gated; verify it with
+  `wasm-bindgen --target nodejs` smoke tests or `pnpm --filter @backers/app
+build`.
 - Field names match the wire format exactly (snake_case); request-side
   camelCase conveniences from TS (`perPage`, `currentPassword`) map to
   snake_case struct fields here — this is idiomatic Rust, not a 1:1 port.
@@ -70,3 +60,8 @@ build`.
 - Errors are explicit `Result<T, BackersError>`; no panics on I/O.
 - `cargo clippy -p backers-sdk --all-targets -- -D warnings` and `cargo fmt`
   must stay clean on **both** targets.
+
+## Validation
+
+- `cargo check` on both native and `wasm32-unknown-unknown` targets, plus
+  `cargo test -p backers-sdk` (native).

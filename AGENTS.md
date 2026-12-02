@@ -1,17 +1,13 @@
 # AGENTS.md — Backers
 
-Guidance for AI agents working in this repository.
-
-## What this is
-
-Backers is a single-binary Back-end as a Service written in Rust — auth, a
-schema-less document database on SQLite, file buckets, realtime (WebSocket +
-SSE), webhooks, cron jobs, an encrypted secrets vault, cache, pub/sub,
+Single-binary Back-end as a Service written in Rust — auth, a schema-less
+document database on SQLite, file buckets, realtime (WebSocket + SSE),
+webhooks, cron jobs, an encrypted secrets vault, cache, pub/sub,
 notifications, an embedded admin dashboard, OpenAPI docs and an MCP server.
 Inspired by PocketBase and Supabase; see the feature comparison in
 [`README.md`](./README.md).
 
-## Repository layout
+## Layout
 
 | Path                        | What it is                                                                                                                                                               |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -22,9 +18,9 @@ Inspired by PocketBase and Supabase; see the feature comparison in
 | `crates/backers-mcp`        | MCP stdio server (newline-delimited JSON-RPC 2.0) exposing the DB as tools. See `crates/backers-mcp/AGENTS.md`.                                                          |
 | `crates/backers-sdk`        | `@backers/sdk` — Rust client SDK (native + `wasm32-unknown-unknown`) with a `#[wasm_bindgen]` JS facade; `wasm-pack build` → `pkg/`. See `crates/backers-sdk/AGENTS.md`. |
 | `crates/backers`            | Thin binary: `backers` / `backers serve` → HTTP, `backers mcp serve` → MCP.                                                                                              |
+| `.github/workflows/ci.yaml` | Pages deploy + release binary jobs.                                                                                                                                      |
 | `packages/landing`          | Next.js + Tailwind landing page **and** docs site (`/docs/*`) → GitHub Pages. See `packages/landing/AGENTS.md`.                                                          |
 | `packages/app`              | `@backers/app` — live demo SPA (Next.js + Tailwind + DaisyUI) exercising the SDK via `workspace:*`. `npm run dev` → :3001. See `packages/app/AGENTS.md`.                 |
-| `.github/workflows/ci.yaml` | Pages deploy + release binary jobs.                                                                                                                                      |
 
 ## Commands
 
@@ -70,3 +66,7 @@ Data lives in `$BACKERS_DATA` (default `~/.backers`): `data.db`, `secrets.key`,
 - Env vars: `PORT`, `BACKERS_DATA`, `JWT_SECRET`, `BACKERS_SECRETS_KEY`.
   Rebrand-safe: never reintroduce `BACKBONE_*` names.
 - Do not commit secrets, `data.db`, or `target/`.
+
+## Validation
+
+- `make all` (fmt-check + clippy + test + release build) is the full local gate.

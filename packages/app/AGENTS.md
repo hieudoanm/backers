@@ -1,17 +1,11 @@
 # AGENTS.md — /app
 
-Guidance for AI agents working in `packages/app`. See the root
-[`AGENTS.md`](../../AGENTS.md) and `packages/landing/AGENTS.md` for shared
-conventions.
-
-## What this is
-
 `@backers/app` — live demo SPA for the Backers BaaS: Next.js 16 (App Router)
 
 - Tailwind CSS v4 + DaisyUI, powered by `@backers/sdk` (`workspace:*`) — the
-  Rust SDK in `crates/backers-sdk` compiled to WASM; run
-  `pnpm --filter @backers/sdk build` (wasm-pack) before `pnpm dev`/`build`.
-  Client-side only — all state lives in the browser (token in `localStorage`).
+  Rust SDK in `crates/backers-sdk` compiled to WASM. See the root
+  [`AGENTS.md`](../../AGENTS.md) and `packages/landing/AGENTS.md` for shared
+  conventions.
 
 ## Layout
 
@@ -38,7 +32,8 @@ npm test             # vitest run (src/**/*.test.ts)
 
 Requires a running server: `backers serve` on `:8090` (override with
 `NEXT_PUBLIC_BACKERS_URL`). There is no bootstrap superuser — grant admin via
-`POST /api/permissions` (see README for the curl).
+`POST /api/permissions` (see README for the curl). Run
+`pnpm --filter @backers/sdk build` (wasm-pack) before `pnpm dev`/`build`.
 
 ## Conventions
 
@@ -54,6 +49,10 @@ Requires a running server: `backers serve` on `:8090` (override with
   demo-only (`demo:room` default). Clean up subscriptions on unmount.
 - Pinned dependency versions (same as landing); pnpm workspace at repo root
   manages installs — use `pnpm install`, not `npm install`.
+
+## Validation
+
+- `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
