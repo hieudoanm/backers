@@ -23,5 +23,10 @@
     "build": "wasm-pack build --target bundler --out-dir pkg --out-name backers_sdk .",
     "build:node": "wasm-pack build --target nodejs --out-dir pkg-node --out-name backers_sdk .",
     "clean": "rm -rf pkg pkg-node"
+  },
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
   }
 }
