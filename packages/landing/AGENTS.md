@@ -41,10 +41,10 @@ pnpm run build   # static export → out/ (uploaded to Pages by CI)
   automatically; raw `<a href>` and generated HTML links must include it (see
   `BASE_PATH` in `lib/docs.ts`).
 - **DaisyUI + Tailwind v4** — `globals.css` has only `@import 'tailwindcss'`
-  plus official plugins; the `backers` theme (set via `data-theme` on `<html>`)
-  maps `primary` to flame orange (`#c2410c`). Use DaisyUI components (`btn`,
-  `badge`, `card`) and theme tokens (`bg-base-100`, `text-base-content`,
-  `text-primary`, `bg-primary/10`) — no custom CSS.
+  plus official plugins; the `backers-light`/`backers-dark` themes (set via
+  `data-theme` on `<html>`) maps `primary` to flame orange (`#c2410c`). Use
+  DaisyUI components (`btn`, `badge`, `card`) and theme tokens (`bg-base-100`,
+  `text-base-content`, `text-primary`, `bg-primary/10`) — no custom CSS.
 - **Docs are Markdown**, rendered at build time — no MDX, no client JS. Links
   between docs use relative `.md` paths; `lib/docs.ts` rewrites them. Links
   escaping the docs tree (e.g. `../../README.md`) are pointed at the GitHub repo
