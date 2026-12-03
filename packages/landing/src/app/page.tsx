@@ -189,7 +189,7 @@ const TK: Record<TokKind, string> = {
   str: 'text-green-300',
   key: 'text-violet-300',
   url: 'text-cyan-300',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400',
 };
@@ -348,13 +348,13 @@ const Home: NextPage = () => (
       />
 
       {/* compare */}
-      <section id="compare" className="bg-gray-50 py-20">
+      <section id="compare" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               Same ideas as PocketBase — more of Supabase&apos;s surface.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               One binary and one SQLite file like PocketBase; auth, storage,
               realtime, functions-adjacent jobs and an admin UI like Supabase —
               without Postgres, GoTrue or a fleet of services.
@@ -364,14 +364,14 @@ const Home: NextPage = () => (
             {COMPARE_GROUPS.map((group) => (
               <div
                 key={group.title}
-                className="overflow-x-auto rounded-2xl border border-gray-200">
+                className="border-base-300 overflow-x-auto rounded-2xl border">
                 <table className="w-full border-collapse text-xs [&_tbody_tr:last-child>td]:border-b-0">
                   <thead>
                     <tr>
-                      <th className="border-b border-gray-200 bg-gray-50 px-5 py-3.5 text-left align-bottom font-semibold whitespace-nowrap">
+                      <th className="border-base-300 bg-base-200 border-b px-5 py-3.5 text-left align-bottom font-semibold whitespace-nowrap">
                         {group.title}
                       </th>
-                      <th className="border-b border-l border-gray-200 bg-gray-50 px-5 py-3.5 text-left align-bottom font-semibold">
+                      <th className="border-base-300 bg-base-200 border-b border-l px-5 py-3.5 text-left align-bottom font-semibold">
                         <span className="flex flex-col items-start gap-1">
                           <span className="badge badge-xs bg-teal-700 text-teal-50 uppercase">
                             go
@@ -379,7 +379,7 @@ const Home: NextPage = () => (
                           <span>PocketBase</span>
                         </span>
                       </th>
-                      <th className="bg-primary/10 border-b border-l border-gray-200 px-5 py-3.5 text-left align-bottom">
+                      <th className="bg-primary/10 border-base-300 border-b border-l px-5 py-3.5 text-left align-bottom">
                         <span className="flex flex-col items-start gap-1">
                           <span className="badge badge-primary badge-xs uppercase">
                             rust
@@ -389,7 +389,7 @@ const Home: NextPage = () => (
                           </span>
                         </span>
                       </th>
-                      <th className="border-b border-l border-gray-200 bg-gray-50 px-5 py-3.5 text-left align-bottom font-semibold">
+                      <th className="border-base-300 bg-base-200 border-b border-l px-5 py-3.5 text-left align-bottom font-semibold">
                         <span className="flex flex-col items-start gap-1">
                           <span className="badge badge-xs bg-blue-900 text-blue-100 uppercase">
                             ts
@@ -402,16 +402,16 @@ const Home: NextPage = () => (
                   <tbody>
                     {group.rows.map((row) => (
                       <tr key={row.feature} className="group">
-                        <td className="border-b border-gray-200 px-5 py-3 align-top font-medium whitespace-nowrap text-gray-500">
+                        <td className="border-base-300 text-base-content/60 border-b px-5 py-3 align-top font-medium whitespace-nowrap">
                           {row.feature}
                         </td>
-                        <td className="border-b border-l border-gray-200 px-5 py-3 align-top text-gray-500">
+                        <td className="border-base-300 text-base-content/60 border-b border-l px-5 py-3 align-top">
                           {support(row.pb)}
                         </td>
-                        <td className="bg-primary/5 group-hover:bg-primary/10 border-b border-l border-gray-200 px-5 py-3 align-top font-medium text-gray-900">
+                        <td className="bg-primary/5 group-hover:bg-primary/10 border-base-300 text-base-content border-b border-l px-5 py-3 align-top font-medium">
                           {support(row.bz)}
                         </td>
-                        <td className="border-b border-l border-gray-200 px-5 py-3 align-top text-gray-500">
+                        <td className="border-base-300 text-base-content/60 border-b border-l px-5 py-3 align-top">
                           {support(row.sb)}
                         </td>
                       </tr>
@@ -421,7 +421,7 @@ const Home: NextPage = () => (
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center text-sm text-gray-500">
+          <p className="text-base-content/60 mt-4 text-center text-sm">
             Comparing deployment model, auth, storage, realtime and ops surface
             — not raw throughput. Backers aims for PocketBase&apos;s simplicity
             with more of Supabase&apos;s feature set.
@@ -436,7 +436,7 @@ const Home: NextPage = () => (
             <h2 className="m-0 text-3xl leading-tight tracking-normal text-balance">
               Up and running in under a minute.
             </h2>
-            <p className="mt-3 text-lg text-gray-500">
+            <p className="text-base-content/60 mt-3 text-lg">
               Prebuilt binaries on the{' '}
               <Link href={`${GITHUB}/releases`} className="text-primary">
                 releases page
@@ -542,13 +542,13 @@ const Home: NextPage = () => (
               ]}
             />
           </div>
-          <p className="mt-8 text-center text-sm text-gray-500">
+          <p className="text-base-content/60 mt-8 text-center text-sm">
             Dashboard at{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               /
             </code>{' '}
             · API docs at{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               /api/docs
             </code>{' '}
             · Full docs at{' '}
@@ -556,23 +556,23 @@ const Home: NextPage = () => (
               /docs
             </Link>{' '}
             · MCP server:{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               backers mcp serve
             </code>
             . Data in{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               ~/.backers/
             </code>{' '}
             — set{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               BACKERS_DATA
             </code>
             ,{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               PORT
             </code>{' '}
             and{' '}
-            <code className="rounded border border-gray-200 bg-gray-50 px-1 py-px font-mono text-sm">
+            <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
               JWT_SECRET
             </code>{' '}
             to configure.
