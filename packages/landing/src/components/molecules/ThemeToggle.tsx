@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'backers-theme';
-export const LIGHT_THEME = 'backers';
+export const LIGHT_THEME = 'backers-light';
 export const DARK_THEME = 'backers-dark';
 
 const toggleTheme = () => {
