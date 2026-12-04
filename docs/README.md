@@ -9,21 +9,21 @@ Delivery roadmap
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Module boundaries, request lifecycle, crate graph            |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Schema, collections, KV, secrets storage                     |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | REST contract, MCP tools, KV protocol                        |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Admin dashboard, docs site, demo app UX                      |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, Docker, GitHub Pages, releases                           |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: backup, monitoring, security, rollback           |
+| #   | Document                                                 | Governs                                            |
+| --- | -------------------------------------------------------- | -------------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                           |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements             |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                             |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Module boundaries, request lifecycle, crate graph  |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Schema, collections, KV, secrets storage           |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | REST contract, MCP tools, KV protocol              |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Admin dashboard, docs site, demo app UX            |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy         |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria         |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                               |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, Docker, GitHub Pages, releases                 |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: backup, monitoring, security, rollback |
 
 ---
 
@@ -37,11 +37,11 @@ MCP server. Inspired by PocketBase and Supabase.
 
 ## 2. Target users
 
-| Persona          | Primary need                              | Desired outcome                          |
-| ---------------- | ----------------------------------------- | ---------------------------------------- |
-| Indie developer  | Backend without running Postgres/Auth.js  | One binary, one data directory           |
-| AI/LLM client    | Drive the backend as tools                | MCP stdio/HTTP server over the same DB   |
-| Ops-minded user  | Self-host with Docker, own the data       | `docker run` + mounted volume            |
+| Persona         | Primary need                             | Desired outcome                        |
+| --------------- | ---------------------------------------- | -------------------------------------- |
+| Indie developer | Backend without running Postgres/Auth.js | One binary, one data directory         |
+| AI/LLM client   | Drive the backend as tools               | MCP stdio/HTTP server over the same DB |
+| Ops-minded user | Self-host with Docker, own the data      | `docker run` + mounted volume          |
 
 ## 3. Scope and priorities
 
@@ -69,18 +69,18 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface           | Purpose                                             |
-| ----------------- | --------------------------------------------------- |
-| `backers serve`   | HTTP API + embedded admin dashboard + OpenAPI docs  |
-| `backers mcp`     | MCP stdio / streamable-HTTP server                  |
-| `backers db`      | DBML → SQL / Mermaid / SVG converter                |
-| `backers kv`      | Redis-style TCP key-value listener                  |
-| `packages/landing`| Marketing + `/docs` site → GitHub Pages             |
-| `packages/app`    | Live demo SPA exercising `@backers/sdk`             |
+| Surface            | Purpose                                            |
+| ------------------ | -------------------------------------------------- |
+| `backers serve`    | HTTP API + embedded admin dashboard + OpenAPI docs |
+| `backers mcp`      | MCP stdio / streamable-HTTP server                 |
+| `backers db`       | DBML → SQL / Mermaid / SVG converter               |
+| `backers kv`       | Redis-style TCP key-value listener                 |
+| `packages/landing` | Marketing + `/docs` site → GitHub Pages            |
+| `packages/app`     | Live demo SPA exercising `@backers/sdk`            |
 
 ## 7. Technical architecture
 
-See [`04-architecture.md`](04-architecture.md) and [`architecture.md`](architecture.md).
+See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
