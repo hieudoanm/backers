@@ -143,8 +143,12 @@ crates/
   backers-core/             # SQLite storage, migrations, shared models
   backers-server/           # HTTP API + all BaaS features + embedded dashboard
   backers-mcp/              # MCP stdio server (JSON-RPC 2.0)
+  backers-kv/               # key-value store + Redis-style TCP protocol
+  backers-dbml/             # DBML parser and SQL/Mermaid/SVG generators
+  backers-sdk/              # Rust client SDK (auth, records, files, realtime…)
   backers/                  # thin binary: arg parsing, serve / kv / mcp serve
 packages/
+  app/                      # @backers/app — live demo SPA over @backers/sdk (wasm)
   landing/                  # Next.js landing + docs site → GitHub Pages
 ```
 
