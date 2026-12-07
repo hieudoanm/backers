@@ -18,3 +18,6 @@ browsers/
 *.db
 .tracers-cache/
 .tracers/cache/
+
+# tracers
+.tracers/cache/
