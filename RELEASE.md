@@ -8,11 +8,14 @@ and an MCP server.
 
 ### Download
 
-| Platform            | Asset                                |
-| ------------------- | ------------------------------------ |
-| Linux x86_64        | `backers-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `backers-aarch64-apple-darwin`       |
-| Windows x86_64      | `backers-x86_64-pc-windows-msvc.exe` |
+| Platform            | Asset                                     |
+| ------------------- | ----------------------------------------- |
+| Linux x86_64        | `cli-backers-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-backers-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-backers-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-backers-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-backers-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-backers-aarch64-pc-windows-msvc.exe` |
 
 Or use the published Docker image (`ghcr.io/hieudoanm/backers`).
 

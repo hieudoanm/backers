@@ -52,6 +52,10 @@ const CLI: DownloadCell[] = [
         label: 'x86_64',
         href: `${RELEASES}/cli-backers-x86_64-unknown-linux-gnu`,
       },
+      {
+        label: 'ARM64',
+        href: `${RELEASES}/cli-backers-aarch64-unknown-linux-gnu`,
+      },
     ],
   },
   {
@@ -62,6 +66,10 @@ const CLI: DownloadCell[] = [
       {
         label: '.exe',
         href: `${RELEASES}/cli-backers-x86_64-pc-windows-msvc.exe`,
+      },
+      {
+        label: 'ARM64 (.exe)',
+        href: `${RELEASES}/cli-backers-aarch64-pc-windows-msvc.exe`,
       },
     ],
   },
