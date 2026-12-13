@@ -8,7 +8,7 @@ Delivered phases:
 3. **Platform features** — realtime, webhooks, cron, vault, cache,
    pub/sub, notifications.
 4. **Surfaces** — MCP stdio/HTTP, KV TCP server, DBML crate.
-5. **Ecosystem** — `@backers/sdk` (Rust + WASM), landing/docs site, demo
+5. **Ecosystem** — `@open-base/sdk` (Rust + WASM), landing/docs site, demo
    app, Docker image, release pipeline.
 
 Future candidates: read replicas/backup commands, additional auth

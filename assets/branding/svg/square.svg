@@ -14,8 +14,8 @@
 
   <!-- Header -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#e6e8ed">
-    <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">BACKERS</text>
-    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/backers</text>
+    <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">OPENBASE</text>
+    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/open.base</text>
   </g>
   <path d="M72 100H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
 
@@ -26,12 +26,12 @@
         <path d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/>
       </g>
   </g>
-  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#e6e8ed">BACKERS</text>
+  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#e6e8ed">OPENBASE</text>
 
   <!-- Footer -->
   <path d="M72 940H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e6e8ed" letter-spacing="1.5">
     <text x="72" y="978">@hieudoanm</text>
-    <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/backers/</text>
+    <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/open.base/</text>
   </g>
 </svg>

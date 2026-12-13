@@ -207,13 +207,13 @@ importers:
         specifier: 2.11.14
         version: 2.11.14
 
-  crates/backers-sdk: {}
+  crates/open-base-sdk: {}
 
   packages/app:
     dependencies:
-      '@backers/sdk':
+      '@open-base/sdk':
         specifier: workspace:*
-        version: link:../../crates/backers-sdk
+        version: link:../../crates/open-base-sdk
       daisyui:
         specifier: 5.8.3
         version: 5.8.3

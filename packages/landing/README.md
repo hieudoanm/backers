@@ -1,8 +1,8 @@
-# backers landing page
+# open-base landing page
 
-The landing page and documentation site for backers — a Next.js (App Router)
+The landing page and documentation site for OpenBase — a Next.js (App Router)
 static-export site with Tailwind CSS v4, deployed to GitHub Pages at
-<https://hieudoanm.github.io/backers>.
+<https://hieudoanm.github.io/open.base>.
 
 ## Structure
 
@@ -21,11 +21,11 @@ static-export site with Tailwind CSS v4, deployed to GitHub Pages at
 ```bash
 cd packages/landing
 pnpm install
-pnpm run dev      # http://localhost:3000/backers/
+pnpm run dev      # http://localhost:3000/open-base/
 pnpm run build    # static export → out/
 ```
 
-`basePath`/`assetPrefix` are `/backers` in `next.config.ts` (GitHub Pages
+`basePath`/`assetPrefix` are `/open-base` in `next.config.ts` (GitHub Pages
 project site). `lib/docs.ts` `BASE_PATH` must match.
 
 ## Deploy

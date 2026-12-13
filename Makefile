@@ -15,16 +15,16 @@ test:
 	cargo test --workspace
 
 build:
-	cargo build --release -p backers
+	cargo build --release -p open-base
 
 check:
 	cargo check --workspace --all-targets
 
 run:
-	cargo run -p backers --release -- serve
+	cargo run -p open-base --release -- serve
 
 mcp:
-	cargo run -p backers --release -- mcp serve
+	cargo run -p open-base --release -- mcp serve
 
 clean:
 	cargo clean

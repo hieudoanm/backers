@@ -1,8 +1,8 @@
-# Backers Demo App
+# OpenBase Demo App
 
-Live demo of the [Backers](../../README.md) BaaS — Next.js + Tailwind CSS +
-DaisyUI, powered by [`@backers/sdk`](../../crates/backers-sdk) — the Rust SDK
-compiled to WASM (`workspace:*` dependency).
+Live demo of the [OpenBase](../../README.md) BaaS — Next.js + Tailwind CSS +
+DaisyUI, powered by [`@open-base/sdk`](../../crates/open-base-sdk) — the Rust
+SDK compiled to WASM (`workspace:*` dependency).
 
 ## Features
 
@@ -19,16 +19,16 @@ compiled to WASM (`workspace:*` dependency).
 
 ```bash
 # 1. SDK must be built once
-pnpm --filter @backers/sdk build   # wasm-pack → crates/backers-sdk/pkg/
+pnpm --filter @open-base/sdk build   # wasm-pack → crates/open-base-sdk/pkg/
 
-# 2. Backers server (any data dir)
-BACKERS_DATA=/tmp/backers-demo PORT=8090 JWT_SECRET=dev ./target/debug/backers serve
+# 2. OpenBase server (any data dir)
+OPEN_BASE_DATA=/tmp/open-base-demo PORT=8090 JWT_SECRET=dev ./target/debug/open-base serve
 
 # 3. Demo app
 cd packages/app && npm install && npm run dev   # http://localhost:3001
 ```
 
-Configure the server URL with `NEXT_PUBLIC_BACKERS_URL` (default
+Configure the server URL with `NEXT_PUBLIC_OPEN_BASE_URL` (default
 `http://localhost:8090`).
 
 > **Note:** there is no bootstrap superuser — the first account you register has

@@ -1,5 +1,5 @@
 {
-  "name": "@backers/landing",
+  "name": "@open-base/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.29.0",

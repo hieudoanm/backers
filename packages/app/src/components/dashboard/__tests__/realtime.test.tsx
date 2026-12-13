@@ -1,24 +1,24 @@
-import type { Backers } from '@backers/sdk';
+import type { OpenBase } from '@open-base/sdk';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RealtimeTab from '../RealtimeTab';
-import { makeBackersStub, type BackersStub } from './stub';
+import { makeOpenBaseStub, type OpenBaseStub } from './stub';
 
-const holder = vi.hoisted(() => ({ bz: null as unknown as Backers }));
+const holder = vi.hoisted(() => ({ bz: null as unknown as OpenBase }));
 
-vi.mock('@/lib/backers', () => ({
-  getBackers: () => holder.bz,
+vi.mock('@/lib/open-base', () => ({
+  getOpenBase: () => holder.bz,
   isAuthed: () => true,
   saveSession: vi.fn(),
   clearSession: vi.fn(),
 }));
 
-let stub: BackersStub;
+let stub: OpenBaseStub;
 let messageHandler: ((data: unknown) => void) | undefined;
 
 beforeEach(() => {
-  stub = makeBackersStub();
-  holder.bz = stub.raw as unknown as Backers;
+  stub = makeOpenBaseStub();
+  holder.bz = stub.raw as unknown as OpenBase;
   messageHandler = undefined;
   stub.raw.realtime.onMessage.mockImplementation((h: (d: unknown) => void) => {
     messageHandler = h;

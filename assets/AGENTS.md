@@ -1,6 +1,6 @@
 # AGENTS.md — assets/
 
-Branding asset pipeline for backers. Read `README.md` for the layout; this file
+Branding asset pipeline for OpenBase. Read `README.md` for the layout; this file
 holds the rules agents must not break.
 
 ## Rules

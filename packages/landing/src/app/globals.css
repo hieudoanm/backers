@@ -3,12 +3,12 @@
 
 @plugin 'daisyui' {
   themes:
-    backers-dark --default,
-    backers-light;
+    open-base-dark --default,
+    open-base-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'backers-light';
+  name: 'open-base-light';
   default: false;
   prefersdark: false;
   color-scheme: 'light';
@@ -71,7 +71,7 @@
 }
 
 @plugin 'daisyui/theme' {
-  name: 'backers-dark';
+  name: 'open-base-dark';
   default: true;
   prefersdark: true;
   color-scheme: 'dark';
@@ -113,12 +113,12 @@
 }
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
-[data-theme='backers-dark'] .theme-icon-moon,
-[data-theme='backers-light'] .theme-icon-sun {
+[data-theme='open-base-dark'] .theme-icon-moon,
+[data-theme='open-base-light'] .theme-icon-sun {
   display: none;
 }
 
-[data-theme='backers-dark'] .prose {
+[data-theme='open-base-dark'] .prose {
   --tw-prose-lead: #9ca3af;
   --tw-prose-counters: #9ca3af;
   --tw-prose-quotes: #9ca3af;

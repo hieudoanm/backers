@@ -1,5 +1,5 @@
 packages:
   - 'packages/**'
-  - 'crates/backers-sdk'
+  - 'crates/open-base-sdk'
 
 minimumReleaseAge: 0

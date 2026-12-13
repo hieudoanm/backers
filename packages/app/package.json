@@ -1,5 +1,5 @@
 {
-  "name": "@backers/app",
+  "name": "@open-base/app",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -15,7 +15,7 @@
     "start": "next start -p 3001"
   },
   "dependencies": {
-    "@backers/sdk": "workspace:*",
+    "@open-base/sdk": "workspace:*",
     "daisyui": "5.8.3",
     "next": "16.5.1",
     "react": "19.3.1",

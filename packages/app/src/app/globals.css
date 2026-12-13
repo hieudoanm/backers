@@ -1,11 +1,11 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: backers --default;
+  themes: open-base --default;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'backers';
+  name: 'open-base';
   default: true;
   prefersdark: false;
   color-scheme: 'light';

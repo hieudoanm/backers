@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/backers';
+const GITHUB = 'https://github.com/hieudoanm/open.base';
 // next/image with unoptimized does not apply basePath — mirror next.config.ts.
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/backers/logo.svg' : '/logo.svg';
+  process.env.NODE_ENV === 'production' ? '/open.base/logo.svg' : '/logo.svg';
 
 type Support = boolean | 'na';
 
@@ -261,7 +261,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'MCP server',
-    body: 'backers mcp serve exposes collections and records as Model Context Protocol tools — let an AI agent read and write your backend over stdio.',
+    body: 'open-base mcp serve exposes collections and records as Model Context Protocol tools — let an AI agent read and write your backend over stdio.',
     icon: PiCpu,
   },
   {
@@ -277,7 +277,7 @@ const Home: NextPage = () => (
       {/* hero */}
       <Hero
         title="Your whole backend, in one binary."
-        description="Backers is a Back-end as a Service written in Rust: auth, a schema-less database, file storage, realtime streams, webhooks, cron jobs, encrypted secrets, pub/sub and an admin dashboard — all persisted to a single SQLite file. No Docker, no accounts, no cloud."
+        description="OpenBase is a Back-end as a Service written in Rust: auth, a schema-less database, file storage, realtime streams, webhooks, cron jobs, encrypted secrets, pub/sub and an admin dashboard — all persisted to a single SQLite file. No Docker, no accounts, no cloud."
         primary={{ label: 'Get started', href: '#quickstart' }}
         secondary={{ label: 'Source on GitHub', href: GITHUB, external: true }}
         stats={[
@@ -290,11 +290,11 @@ const Home: NextPage = () => (
             [
               { t: '$ ', c: 'prompt' },
               { t: 'cargo', c: 'cmd' },
-              { t: ' install backers' },
+              { t: ' install open-base' },
             ],
             [
               { t: '$ ', c: 'prompt' },
-              { t: 'backers', c: 'cmd' },
+              { t: 'open-base', c: 'cmd' },
             ],
             [
               { t: 'Server running at ', c: 'dim' },
@@ -385,7 +385,7 @@ const Home: NextPage = () => (
                             rust
                           </span>
                           <span className="text-primary font-bold">
-                            Backers
+                            OpenBase
                           </span>
                         </span>
                       </th>
@@ -423,7 +423,7 @@ const Home: NextPage = () => (
           </div>
           <p className="text-base-content/60 mt-4 text-center text-sm">
             Comparing deployment model, auth, storage, realtime and ops surface
-            — not raw throughput. Backers aims for PocketBase&apos;s simplicity
+            — not raw throughput. OpenBase aims for PocketBase&apos;s simplicity
             with more of Supabase&apos;s feature set.
           </p>
         </div>
@@ -451,14 +451,14 @@ const Home: NextPage = () => (
                   { t: '$ ', c: 'prompt' },
                   { t: 'git', c: 'cmd' },
                   {
-                    t: ' clone https://github.com/hieudoanm/backers',
+                    t: ' clone https://github.com/hieudoanm/open.base',
                     c: 'url',
                   },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
                   { t: 'cd', c: 'cmd' },
-                  { t: ' backers', c: 'dim' },
+                  { t: ' open-base', c: 'dim' },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
@@ -466,11 +466,11 @@ const Home: NextPage = () => (
                   { t: ' build ', c: 'dim' },
                   { t: '--release', c: 'flag' },
                   { t: ' -p ', c: 'dim' },
-                  { t: 'backers', c: 'flag' },
+                  { t: 'open-base', c: 'flag' },
                 ],
                 [
                   { t: '$ ', c: 'prompt' },
-                  { t: './target/release/backers', c: 'cmd' },
+                  { t: './target/release/open-base', c: 'cmd' },
                 ],
                 [
                   { t: '➜ ', c: 'prompt' },
@@ -557,15 +557,15 @@ const Home: NextPage = () => (
             </Link>{' '}
             · MCP server:{' '}
             <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
-              backers mcp serve
+              open-base mcp serve
             </code>
             . Data in{' '}
             <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
-              ~/.backers/
+              ~/.open-base/
             </code>{' '}
             — set{' '}
             <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">
-              BACKERS_DATA
+              OPEN_BASE_DATA
             </code>
             ,{' '}
             <code className="border-base-300 bg-base-200 rounded border px-1 py-px font-mono text-sm">

@@ -14,11 +14,11 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download the backers single-binary BaaS for macOS, Windows, and Linux, or install it with the setup script.',
+    'Download the OpenBase single-binary BaaS for macOS, Windows, and Linux, or install it with the setup script.',
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/backers';
+const GITHUB = 'https://github.com/hieudoanm/open.base';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 const INSTALL_SH = `curl -fsSL ${GITHUB}/raw/master/scripts/install.sh`;
@@ -31,7 +31,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'Apple Silicon',
-        href: `${RELEASES}/cli-backers-aarch64-apple-darwin`,
+        href: `${RELEASES}/cli-open-base-aarch64-apple-darwin`,
       },
     ],
   },
@@ -40,7 +40,7 @@ const CLI: DownloadCell[] = [
     icon: PiAppleLogo,
     desc: 'Intel-based Macs.',
     assets: [
-      { label: 'Intel', href: `${RELEASES}/cli-backers-x86_64-apple-darwin` },
+      { label: 'Intel', href: `${RELEASES}/cli-open-base-x86_64-apple-darwin` },
     ],
   },
   {
@@ -50,11 +50,11 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'x86_64',
-        href: `${RELEASES}/cli-backers-x86_64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-open-base-x86_64-unknown-linux-gnu`,
       },
       {
         label: 'ARM64',
-        href: `${RELEASES}/cli-backers-aarch64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-open-base-aarch64-unknown-linux-gnu`,
       },
     ],
   },
@@ -65,11 +65,11 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: '.exe',
-        href: `${RELEASES}/cli-backers-x86_64-pc-windows-msvc.exe`,
+        href: `${RELEASES}/cli-open-base-x86_64-pc-windows-msvc.exe`,
       },
       {
         label: 'ARM64 (.exe)',
-        href: `${RELEASES}/cli-backers-aarch64-pc-windows-msvc.exe`,
+        href: `${RELEASES}/cli-open-base-aarch64-pc-windows-msvc.exe`,
       },
     ],
   },
@@ -79,7 +79,7 @@ const MODELS: DownloadCell[] = [];
 
 const Downloads: FC = () => (
   <DownloadsTemplate
-    title="Download backers"
+    title="Download OpenBase"
     tagline="One binary for auth, database, storage, realtime, and the admin dashboard."
     releaseUrl={RELEASE_PAGE}
     sections={[

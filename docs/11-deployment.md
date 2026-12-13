@@ -1,13 +1,13 @@
 # 11 — Deployment
 
 - **Docker (recommended):**
-  `docker run -d -p 8080:8080 -e JWT_SECRET="$(openssl rand -hex 32)" -v backers-data:/data ghcr.io/hieudoanm/backers:latest`
-  or `docker build -t backers .` from source.
-- **Binary:** `cargo build --release` → `./target/release/backers serve`;
+  `docker run -d -p 8080:8080 -e JWT_SECRET="$(openssl rand -hex 32)" -v open-base-data:/data ghcr.io/hieudoanm/open.base:latest`
+  or `docker build -t open-base .` from source.
+- **Binary:** `cargo build --release` → `./target/release/open-base serve`;
   release binaries via GitHub Releases / `install.sh` if present.
-- **Env vars:** `PORT`, `BACKERS_DATA`, `JWT_SECRET`, `BACKERS_SECRETS_KEY`.
-- **Data:** everything under `$BACKERS_DATA` (`data.db`, `secrets.key`,
+- **Env vars:** `PORT`, `OPEN_BASE_DATA`, `JWT_SECRET`, `OPEN_BASE_SECRETS_KEY`.
+- **Data:** everything under `$OPEN_BASE_DATA` (`data.db`, `secrets.key`,
   `uploads/`) — back up by copying the directory while stopped.
 - **Docs site:** `packages/landing` static export → GitHub Pages at
-  `/backers` (`BASE_PATH=/backers`).
+  `/open.base` (`BASE_PATH=/open.base`).
 - **Demo app:** `packages/app` dev server on :3001.

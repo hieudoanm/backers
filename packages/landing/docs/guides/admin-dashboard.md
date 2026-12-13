@@ -1,6 +1,6 @@
 # Admin dashboard
 
-Backers ships a built-in admin UI — no separate frontend to deploy. It is
+OpenBase ships a built-in admin UI — no separate frontend to deploy. It is
 embedded into the binary (`rust-embed`) and served at `/`.
 
 ## Stack
@@ -50,6 +50,6 @@ pitfalls we've hit:
 
 ## Customizing
 
-Edit `crates/backers-server/public/index.html` and `styles.css`, then rebuild —
-`rust-embed` bakes the assets into the binary at compile time. Touch a `.rs`
-file (or `cargo clean -p backers-server`) to force the re-embed.
+Edit `crates/open-base-server/public/index.html` and `styles.css`, then rebuild
+— `rust-embed` bakes the assets into the binary at compile time. Touch a `.rs`
+file (or `cargo clean -p open-base-server`) to force the re-embed.

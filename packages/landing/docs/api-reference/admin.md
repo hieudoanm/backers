@@ -15,9 +15,9 @@ Liveness probe. **No auth.**
 Download a consistent copy of the SQLite database.
 
 - Requires `admin` role on `*` (global admin).
-- Response: `application/octet-stream` SQLite file (`backers-backup-<uuid>.db`),
-  suitable for `sqlite3` inspection or restoring into `BACKERS_DATA/data.db`
-  while the server is stopped.
+- Response: `application/octet-stream` SQLite file
+  (`open-base-backup-<uuid>.db`), suitable for `sqlite3` inspection or restoring
+  into `OPEN_BASE_DATA/data.db` while the server is stopped.
 
 ```sh
 curl http://localhost:8080/api/backup -H "$AUTH" -o backup.db
@@ -37,7 +37,7 @@ JSON document with **all** collections, records, buckets, and file metadata:
 ```
 
 Requires auth. Does **not** include file bytes — pair with a filesystem backup
-of `BACKERS_DATA/files/` for a full export.
+of `OPEN_BASE_DATA/files/` for a full export.
 
 ## `POST /api/import` — portability import
 
@@ -64,6 +64,6 @@ Swagger UI pointed at `/api/openapi.json`.
 ## `GET /` and static assets
 
 Any unmatched path falls through to the embedded admin dashboard
-(`crates/backers-server/public/`): `index.html`, `styles.css`, and the
+(`crates/open-base-server/public/`): `index.html`, `styles.css`, and the
 HTMX/Mustache assets it references. See
 [Admin dashboard](../guides/admin-dashboard.md).

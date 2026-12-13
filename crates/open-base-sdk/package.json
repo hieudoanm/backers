@@ -1,0 +1,32 @@
+{
+  "name": "@open-base/sdk",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Rust client SDK for the OpenBase BaaS — auth, records, files, realtime, flags, functions. Compiles to wasm32 for Node/browser usage.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "pkg"
+  ],
+  "scripts": {
+    "build": "wasm-pack build --target bundler --out-dir pkg --out-name open_base_sdk .",
+    "build:node": "wasm-pack build --target nodejs --out-dir pkg-node --out-name open_base_sdk .",
+    "clean": "rm -rf pkg pkg-node"
+  },
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  }
+}

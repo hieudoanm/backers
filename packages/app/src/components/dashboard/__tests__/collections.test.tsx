@@ -1,23 +1,23 @@
-import type { Backers } from '@backers/sdk';
+import type { OpenBase } from '@open-base/sdk';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import CollectionsTab from '../CollectionsTab';
-import { makeBackersStub, type BackersStub } from './stub';
+import { makeOpenBaseStub, type OpenBaseStub } from './stub';
 
-const holder = vi.hoisted(() => ({ bz: null as unknown as Backers }));
+const holder = vi.hoisted(() => ({ bz: null as unknown as OpenBase }));
 
-vi.mock('@/lib/backers', () => ({
-  getBackers: () => holder.bz,
+vi.mock('@/lib/open-base', () => ({
+  getOpenBase: () => holder.bz,
   isAuthed: () => true,
   saveSession: vi.fn(),
   clearSession: vi.fn(),
 }));
 
-let stub: BackersStub;
+let stub: OpenBaseStub;
 
 beforeEach(() => {
-  stub = makeBackersStub();
-  holder.bz = stub.raw as unknown as Backers;
+  stub = makeOpenBaseStub();
+  holder.bz = stub.raw as unknown as OpenBase;
 });
 
 const COL = {
