@@ -183,13 +183,13 @@ interface Tok {
 }
 
 const TK: Record<TokKind, string> = {
-  prompt: 'text-accent select-none',
-  cmd: 'font-semibold text-sky-300',
-  flag: 'text-amber-400',
-  str: 'text-green-300',
-  key: 'text-violet-300',
-  url: 'text-cyan-300',
-  dim: 'text-base-content/50',
+  prompt: 'text-neutral-content/50 select-none',
+  cmd: 'font-semibold text-white',
+  flag: 'text-gray-300',
+  str: 'text-gray-100',
+  key: 'text-gray-200',
+  url: 'text-gray-400',
+  dim: 'text-neutral-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400',
 };
