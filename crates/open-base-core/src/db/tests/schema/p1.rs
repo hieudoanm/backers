@@ -88,26 +88,38 @@ fn test_build_search_clause_special_characters() {
     assert_eq!(params, vec!["%foo%_bar%"]);
 }
 
+static DATA_DIR_ENV_LOCK: std::sync::LazyLock<std::sync::Mutex<()>> =
+    std::sync::LazyLock::new(|| std::sync::Mutex::new(()));
+
 #[test]
 fn test_data_dir_default() {
+    let _lock = DATA_DIR_ENV_LOCK.lock().unwrap();
+    let saved = std::env::var("OPEN_BASE_DATA");
     unsafe {
         std::env::set_var("OPEN_BASE_DATA", "/tmp/test_open-base");
     }
     let d = data_dir();
     assert_eq!(d, std::path::PathBuf::from("/tmp/test_open-base"));
-    unsafe {
-        std::env::remove_var("OPEN_BASE_DATA");
+    match saved {
+        Ok(v) => unsafe { std::env::set_var("OPEN_BASE_DATA", v) },
+        Err(_) => unsafe { std::env::remove_var("OPEN_BASE_DATA") },
     }
 }
 
 #[test]
 fn test_data_dir_fallback_home() {
+    let _lock = DATA_DIR_ENV_LOCK.lock().unwrap();
+    let saved = std::env::var("OPEN_BASE_DATA");
     unsafe {
         std::env::remove_var("OPEN_BASE_DATA");
     }
     let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string());
     let d = data_dir();
     assert_eq!(d, std::path::PathBuf::from(home).join(".open-base"));
+    match saved {
+        Ok(v) => unsafe { std::env::set_var("OPEN_BASE_DATA", v) },
+        Err(_) => unsafe { std::env::remove_var("OPEN_BASE_DATA") },
+    }
 }
 
 #[test]
