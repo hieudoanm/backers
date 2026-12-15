@@ -9,29 +9,29 @@ VMs.
 ### 1. Resource group + storage
 
 ```sh
-az group create -n rg-backers -l eastus
-az storage account create -n stbackers$RANDOM -g rg-backers \
+az group create -n rg-open-base -l eastus
+az storage account create -n stopen-base$RANDOM -g rg-open-base \
   --sku Standard_LRS
-az storage share create -n backers-data \
+az storage share create -n open-base-data \
   --account-name <storage-account> --quota 1
 ```
 
 ### 2. Container App
 
 ```sh
-az containerapp env create -n cae-backers -g rg-backers \
+az containerapp env create -n cae-open-base -g rg-open-base \
   --location eastus
 
-az containerapp create -n backers -g rg-backers \
-  --environment cae-backers \
-  --image ghcr.io/hieudoanm/backers:latest \
+az containerapp create -n open-base -g rg-open-base \
+  --environment cae-open-base \
+  --image ghcr.io/hieudoanm/open.base:latest \
   --target-port 8080 \
   --ingress external \
   --min-replicas 1 --max-replicas 1 \
   --cpu 0.5 --memory 1Gi \
-  --env-vars JWT_SECRET="$(openssl rand -hex 32)" PORT=8080 BACKERS_DATA=/data \
-  --volumes backers-data=/data \
-  --volume-mounts /data=backers-data
+  --env-vars JWT_SECRET="$(openssl rand -hex 32)" PORT=8080 OPEN_BASE_DATA=/data \
+  --volumes open-base-data=/data \
+  --volume-mounts /data=open-base-data
 ```
 
 For the volume you must first create an **Azure Files-backed volume** on the
@@ -43,8 +43,8 @@ uses `az containerapp env storage set`.
 Alternatively deploy from source with the repo `Dockerfile`:
 
 ```sh
-az containerapp up -n backers -g rg-backers \
-  --environment cae-backers --source . \
+az containerapp up -n open-base -g rg-open-base \
+  --environment cae-open-base --source . \
   --target-port 8080 --ingress external
 ```
 

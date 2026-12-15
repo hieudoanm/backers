@@ -1,8 +1,8 @@
-# AGENTS.md — backers landing page
+# AGENTS.md — open-base landing page
 
 Next.js 16 (App Router) static-export site + Tailwind CSS v4, deployed to GitHub
-Pages at `https://hieudoanm.github.io/backers` (project site —
-`basePath: "/backers"`). See the root [`AGENTS.md`](../../AGENTS.md) for
+Pages at `https://hieudoanm.github.io/open.base` (project site —
+`basePath: "/open.base"`). See the root [`AGENTS.md`](../../AGENTS.md) for
 repository-wide conventions.
 
 ## Layout
@@ -10,14 +10,14 @@ repository-wide conventions.
 - `src/app/page.tsx` — landing page (hero, features, PocketBase comparison,
   quickstart terminals, CTA, footer)
 - `src/app/docs/[[...slug]]/page.tsx` — docs catch-all; renders every Markdown
-  file under `docs/` as a static page at `/backers/docs/<path>/`
+  file under `docs/` as a static page at `/open.base/docs/<path>/`
 - `src/app/globals.css` — `@import 'tailwindcss'` + official plugins only:
-  `@tailwindcss/typography` for docs prose and DaisyUI with a custom `backers`
+  `@tailwindcss/typography` for docs prose and DaisyUI with a custom `open-base`
   theme (see Styling below)
 - `lib/docs.ts` — Markdown → HTML pipeline (`marked`), relative-link rewriting
-  to `/backers/docs/*`, GitHub-style heading ids
+  to `/open.base/docs/*`, GitHub-style heading ids
 - `docs/` — documentation source (moved from the repo-root `docs/`)
-- `public/` — static assets served under `/backers/`
+- `public/` — static assets served under `/open.base/`
 - `src/app/icon.svg`, `src/app/favicon.ico` — Next metadata file conventions
 
 ## Commands
@@ -25,7 +25,7 @@ repository-wide conventions.
 ```sh
 cd packages/landing
 pnpm install
-pnpm run dev     # dev server (basePath applies: /backers/)
+pnpm run dev     # dev server (basePath applies: /open.base/)
 pnpm run build   # static export → out/ (uploaded to Pages by CI)
 ```
 
@@ -37,11 +37,11 @@ pnpm run build   # static export → out/ (uploaded to Pages by CI)
   `--font-sans` / `--font-mono`. Do not add other typefaces.
 - **Keep `output: "export"`** — the site must build to static HTML; no server
   features, no API routes, no `next/image` optimization.
-- **`basePath`/`assetPrefix` are `/backers`.** `next/link` and metadata get it
+- **`basePath`/`assetPrefix` are `/open.base`.** `next/link` and metadata get it
   automatically; raw `<a href>` and generated HTML links must include it (see
   `BASE_PATH` in `lib/docs.ts`).
 - **DaisyUI + Tailwind v4** — `globals.css` has only `@import 'tailwindcss'`
-  plus official plugins; the `backers-light`/`backers-dark` themes (set via
+  plus official plugins; the `open-base-light`/`open-base-dark` themes (set via
   `data-theme` on `<html>`) maps `primary` to flame orange (`#c2410c`). Use
   DaisyUI components (`btn`, `badge`, `card`) and theme tokens (`bg-base-100`,
   `text-base-content`, `text-primary`, `bg-primary/10`) — no custom CSS.

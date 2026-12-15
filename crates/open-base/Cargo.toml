@@ -1,0 +1,29 @@
+[package]
+name = "open-base"
+description = "OpenBase - Back-end as a Service in a single binary"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "open-base"
+path = "src/main.rs"
+
+[dependencies]
+open-base-core = { path = "../open-base-core" }
+open-base-kv = { path = "../open-base-kv" }
+open-base-server = { path = "../open-base-server" }
+open-base-mcp = { path = "../open-base-mcp" }
+open-base-dbml = { path = "../open-base-dbml" }
+tokio.workspace = true
+
+[build-dependencies]
+chrono.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+totp-rs = { version = "=6.0.0", features = ["gen_secret"] }

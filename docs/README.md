@@ -1,4 +1,4 @@
-# Backers — Product Specification
+# OpenBase — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -29,7 +29,7 @@ Delivery roadmap
 
 ## 1. Product vision
 
-Backers is a single-binary Backend-as-a-Service in Rust — auth, a
+OpenBase is a single-binary Backend-as-a-Service in Rust — auth, a
 schema-less document database on SQLite, file buckets, realtime
 (WebSocket + SSE), webhooks, cron jobs, an encrypted secrets vault, cache,
 pub/sub, notifications, an embedded admin dashboard, OpenAPI docs and an
@@ -48,7 +48,7 @@ MCP server. Inspired by PocketBase and Supabase.
 - **P0** — HTTP API, auth (JWT), collections/records, admin dashboard,
   SQLite persistence, MCP server.
 - **P1** — Realtime (WS/SSE), webhooks, cron, secrets vault, KV store,
-  DBML converter, SDK (`@backers/sdk`), demo app.
+  DBML converter, SDK (`@open-base/sdk`), demo app.
 
 ## 4. Functional requirements
 
@@ -58,25 +58,25 @@ See [`01-requirements.md`](01-requirements.md).
 
 ### Journey A — Spin up a backend
 
-1. `cargo run -p backers -- serve` (or `docker run … ghcr.io/hieudoanm/backers`).
+1. `cargo run -p open-base -- serve` (or `docker run … ghcr.io/hieudoanm/open.base`).
 2. Register an admin, create a collection, insert records via REST or MCP.
 
 ### Journey B — Expose to an LLM
 
-1. `backers mcp serve` (stdio) or `--http` for remote clients.
-2. Tools: `backers_health`, `backers_collections_*`, `backers_records_*`,
-   `backers_export/import`, `backers_dbml_*`, optional `backers_kv_*`.
+1. `open-base mcp serve` (stdio) or `--http` for remote clients.
+2. Tools: `open_base_health`, `open_base_collections_*`, `open_base_records_*`,
+   `open_base_export/import`, `open_base_dbml_*`, optional `open_base_kv_*`.
 
 ## 6. Application surface
 
 | Surface            | Purpose                                            |
 | ------------------ | -------------------------------------------------- |
-| `backers serve`    | HTTP API + embedded admin dashboard + OpenAPI docs |
-| `backers mcp`      | MCP stdio / streamable-HTTP server                 |
-| `backers db`       | DBML → SQL / Mermaid / SVG converter               |
-| `backers kv`       | Redis-style TCP key-value listener                 |
+| `open-base serve`  | HTTP API + embedded admin dashboard + OpenAPI docs |
+| `open-base mcp`    | MCP stdio / streamable-HTTP server                 |
+| `open-base db`     | DBML → SQL / Mermaid / SVG converter               |
+| `open-base kv`     | Redis-style TCP key-value listener                 |
 | `packages/landing` | Marketing + `/docs` site → GitHub Pages            |
-| `packages/app`     | Live demo SPA exercising `@backers/sdk`            |
+| `packages/app`     | Live demo SPA exercising `@open-base/sdk`          |
 
 ## 7. Technical architecture
 

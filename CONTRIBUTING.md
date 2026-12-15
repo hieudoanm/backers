@@ -1,16 +1,16 @@
-# Contributing to backers
+# Contributing to open-base
 
-Thanks for contributing to Backers, a single-binary Back-end as a Service in
+Thanks for contributing to OpenBase, a single-binary Back-end as a Service in
 Rust — auth, a schema-less document database on SQLite, file storage,
 realtime, webhooks, cron jobs, secrets, pub/sub, an admin dashboard, OpenAPI,
 and an MCP server.
 
 ## Repository layout
 
-- `crates/backers-core` — storage layer (`db/` + `models/`).
-- `crates/backers-server` — everything HTTP (feature modules + `app.rs`).
-- `crates/backers-mcp` — MCP stdio server exposing the DB as tools.
-- `crates/backers` — thin binary (`backers serve`, `backers mcp serve`).
+- `crates/open-base-core` — storage layer (`db/` + `models/`).
+- `crates/open-base-server` — everything HTTP (feature modules + `app.rs`).
+- `crates/open-base-mcp` — MCP stdio server exposing the DB as tools.
+- `crates/open-base` — thin binary (`open-base serve`, `open-base mcp serve`).
 - `packages/landing` — Next.js landing page and docs site.
 
 See the crate-level AGENTS.md files for per-crate conventions.
@@ -18,13 +18,13 @@ See the crate-level AGENTS.md files for per-crate conventions.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/backers.git
-cd backers
+git clone https://github.com/hieudoanm/open.base.git
+cd open-base
 cargo build --workspace
-cargo run -p backers -- serve
+cargo run -p open-base -- serve
 ```
 
-Data lives in `$BACKERS_DATA` (default `~/.backers`).
+Data lives in `$OPEN_BASE_DATA` (default `~/.open-base`).
 
 ## Checks
 
@@ -39,7 +39,7 @@ make all   # fmt-check + clippy + test + release build
 
 - Rust 2024 edition; dependency versions are pinned with `=` in crate
   manifests — match that style.
-- `backers-core` must not depend on `backers-server`; keep the dependency
+- `open-base-core` must not depend on `open-base-server`; keep the dependency
   graph acyclic.
 - Errors are explicit typed errors (`models::AppError`) — no silent
   `unwrap()` on I/O or external input.

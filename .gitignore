@@ -8,13 +8,13 @@ Cargo.lock.bak
 !.env.example
 node_modules/
 dist/
-crates/backers-sdk/pkg/
-crates/backers-sdk/pkg-node/
+crates/open-base-sdk/pkg/
+crates/open-base-sdk/pkg-node/
 packages/landing/.next/
 packages/landing/out/
 .turbo/
 browsers/
-.backers-data/
+.open-base-data/
 *.db
 .tracers-cache/
 .tracers/cache/

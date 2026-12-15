@@ -1,8 +1,8 @@
 import { vi } from 'vitest';
 
-/** Raw (untyped) Backers stub — tests configure the vi.fn()s and cast to
- * `Backers` when handing it to the mocked `getBackers()`. */
-export function makeBackersStub() {
+/** Raw (untyped) OpenBase stub — tests configure the vi.fn()s and cast to
+ * `OpenBase` when handing it to the mocked `getOpenBase()`. */
+export function makeOpenBaseStub() {
   const recordClient = {
     list: vi.fn(),
     get: vi.fn(),
@@ -58,4 +58,4 @@ export function makeBackersStub() {
   return { raw, recordClient };
 }
 
-export type BackersStub = ReturnType<typeof makeBackersStub>;
+export type OpenBaseStub = ReturnType<typeof makeOpenBaseStub>;

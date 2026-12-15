@@ -5,13 +5,13 @@ import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('backers-theme');if(!t){t='backers-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('open-base-theme');if(!t){t='open-base-light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/backers';
+const GITHUB = 'https://github.com/hieudoanm/open.base';
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/backers/logo.svg' : '/logo.svg';
+  process.env.NODE_ENV === 'production' ? '/open.base/logo.svg' : '/logo.svg';
 const NAV_LINKS = [
   { label: 'Features', href: '/#features' },
   { label: 'Versus', href: '/#compare' },
@@ -21,10 +21,10 @@ const NAV_LINKS = [
 ];
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/backers/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.base/'),
   title: {
-    default: 'Backers — Back-end as a Service',
-    template: '%s — Backers',
+    default: 'OpenBase — Back-end as a Service',
+    template: '%s — OpenBase',
   },
   description:
     'Auth, a schema-less database, file storage, realtime, webhooks, cron, secrets, pub/sub and an admin dashboard — in one Rust binary on a single SQLite file. Inspired by PocketBase and Supabase.',
@@ -42,15 +42,17 @@ export const metadata: Metadata = {
     'cron jobs',
     'MCP server',
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/backers' }],
+  authors: [
+    { name: 'hieudoan', url: 'https://github.com/hieudoanm/open.base' },
+  ],
   category: 'software',
   openGraph: {
-    siteName: 'Backers',
+    siteName: 'OpenBase',
     type: 'website',
-    title: 'Backers — Back-end as a Service',
+    title: 'OpenBase — Back-end as a Service',
     description:
       'Auth, database, files, realtime, webhooks, cron, secrets and an MCP server — one Rust binary, one SQLite file.',
-    url: 'https://hieudoanm.github.io/backers/',
+    url: 'https://hieudoanm.github.io/open.base/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -61,19 +63,19 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'Backers',
-      url: 'https://hieudoanm.github.io/backers/',
+      name: 'OpenBase',
+      url: 'https://hieudoanm.github.io/open.base/',
       description:
         'Auth, a schema-less database, file storage, realtime, webhooks, cron, secrets, pub/sub and an admin dashboard — in one Rust binary on a single SQLite file. Inspired by PocketBase and Supabase.',
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Backers',
+      name: 'OpenBase',
       applicationCategory: 'DeveloperApplication',
       description:
         'Auth, a schema-less database, file storage, realtime, webhooks, cron, secrets, pub/sub and an admin dashboard — in one Rust binary on a single SQLite file. Inspired by PocketBase and Supabase.',
-      url: 'https://hieudoanm.github.io/backers/',
-      codeRepository: 'https://github.com/hieudoanm/backers',
+      url: 'https://hieudoanm.github.io/open.base/',
+      codeRepository: 'https://github.com/hieudoanm/open.base',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -86,7 +88,7 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="backers-dark"
+    data-theme="open-base-light"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
     <body className="bg-base-100 text-base-content m-0 leading-relaxed">
@@ -96,14 +98,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="backers"
+        name="OpenBase"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="backers"
+        name="open.base"
         tagline="Back-end as a Service · Rust · SQLite · MIT"
         githubUrl={GITHUB}
       />

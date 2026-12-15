@@ -5,43 +5,43 @@ plain **EC2/ Lightsail VM** running the container (simplest).
 
 ## ECS Fargate + EFS (recommended)
 
-Backers needs a real filesystem for SQLite — EFS provides the persistent `/data`
-volume.
+OpenBase needs a real filesystem for SQLite — EFS provides the persistent
+`/data` volume.
 
 1. **Push the image to ECR**
 
    ```sh
-   aws ecr create-repository --repository-name backers
+   aws ecr create-repository --repository-name open-base
    aws ecr get-login-password | docker login --username AWS \
      --password-stdin <account>.dkr.ecr.<region>.amazonaws.com
-   docker tag ghcr.io/hieudoanm/backers:latest \
-     <account>.dkr.ecr.<region>.amazonaws.com/backers:latest
-   docker push <account>.dkr.ecr.<region>.amazonaws.com/backers:latest
+   docker tag ghcr.io/hieudoanm/open.base:latest \
+     <account>.dkr.ecr.<region>.amazonaws.com/open-base:latest
+   docker push <account>.dkr.ecr.<region>.amazonaws.com/open-base:latest
    ```
 
    (Or build from source in CI and push — see [Terraform](with-terraform.md).)
 
 2. **EFS** — create a filesystem, mount targets in your VPC subnets, and an
-   access point rooted at `/data` with POSIX user `1000` (the `backers` user's
-   UID in the image — verify with `id backers` in the container if needed).
+   access point rooted at `/data` with POSIX user `1000` (the `open-base` user's
+   UID in the image — verify with `id open-base` in the container if needed).
 
 3. **Task definition** — Fargate task, `awsvpc` network mode, one container:
 
    ```json
    {
-     "family": "backers",
+     "family": "open-base",
      "networkMode": "awsvpc",
      "requiresCompatibilities": ["FARGATE"],
      "cpu": "256",
      "memory": "512",
      "containerDefinitions": [
        {
-         "name": "backers",
-         "image": "<account>.dkr.ecr.<region>.amazonaws.com/backers:latest",
+         "name": "open-base",
+         "image": "<account>.dkr.ecr.<region>.amazonaws.com/open-base:latest",
          "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
          "environment": [
            { "name": "JWT_SECRET", "value": "…" },
-           { "name": "BACKERS_DATA", "value": "/data" },
+           { "name": "OPEN_BASE_DATA", "value": "/data" },
            { "name": "PORT", "value": "8080" }
          ],
          "mountPoints": [
@@ -63,9 +63,9 @@ volume.
          "logConfiguration": {
            "logDriver": "awslogs",
            "options": {
-             "awslogs-group": "/ecs/backers",
+             "awslogs-group": "/ecs/open-base",
              "awslogs-region": "<region>",
-             "awslogs-stream-prefix": "backers"
+             "awslogs-stream-prefix": "open-base"
            }
          }
        }
@@ -98,11 +98,11 @@ volume.
 
 ```sh
 # on the instance (Docker installed)
-docker run -d --name backers --restart unless-stopped \
+docker run -d --name open-base --restart unless-stopped \
   -p 8080:8080 \
   -e JWT_SECRET="$(openssl rand -hex 32)" \
-  -v backers-data:/data \
-  ghcr.io/hieudoanm/backers:latest
+  -v open-base-data:/data \
+  ghcr.io/hieudoanm/open.base:latest
 ```
 
 The instance's own disk is the persistent volume — snapshot it for backups, or

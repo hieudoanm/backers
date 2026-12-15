@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # One-shot demo setup: installs the workspace, builds the SDK + binary,
-# starts `backers serve`, seeds a demo account, then runs the Next.js app.
+# starts `open-base serve`, seeds a demo account, then runs the Next.js app.
 #
 #   ./scripts/setup.sh          # full setup + dev server on :3001
-#   BACKERS_DATA=/tmp/x PORT=9090 ./scripts/setup.sh
+#   OPEN_BASE_DATA=/tmp/x PORT=9090 ./scripts/setup.sh
 #
-# Ctrl+C stops the app and the Backers server.
+# Ctrl+C stops the app and the OpenBase server.
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT_DIR="$(cd "$APP_DIR/../.." && pwd)"
 cd "$APP_DIR"
 
-DATA_DIR="${BACKERS_DATA:-$APP_DIR/.backers-data}"
+DATA_DIR="${OPEN_BASE_DATA:-$APP_DIR/.open-base-data}"
 PORT="${PORT:-8090}"
 API="http://localhost:${PORT}"
-DEMO_EMAIL="${DEMO_EMAIL:-demo@backers.dev}"
+DEMO_EMAIL="${DEMO_EMAIL:-demo@open.base}"
 DEMO_PASSWORD="${DEMO_PASSWORD:-demo1234}"
-BINARY="$ROOT_DIR/target/debug/backers"
+BINARY="$ROOT_DIR/target/debug/open-base"
 SERVER_PID=""
 
 cleanup() {
@@ -32,18 +32,18 @@ say "Installing workspace dependencies (pnpm)"
 (cd "$ROOT_DIR" && pnpm install)
 
 say "Building /sdk"
-pnpm --filter @backers/sdk run build
+pnpm --filter @open-base/sdk run build
 
-# --- 2. Backers binary ------------------------------------------------------
+# --- 2. OpenBase binary ------------------------------------------------------
 if [ ! -x "$BINARY" ]; then
-  say "Building backers binary (cargo build -p backers)"
-  (cd "$ROOT_DIR" && cargo build -p backers)
+  say "Building open-base binary (cargo build -p open-base)"
+  (cd "$ROOT_DIR" && cargo build -p open-base)
 fi
 
 # --- 3. Start server ---------------------------------------------------------
 mkdir -p "$DATA_DIR"
-say "Starting backers serve on :$PORT (data: $DATA_DIR)"
-BACKERS_DATA="$DATA_DIR" PORT="$PORT" JWT_SECRET="${JWT_SECRET:-dev}" \
+say "Starting open-base serve on :$PORT (data: $DATA_DIR)"
+OPEN_BASE_DATA="$DATA_DIR" PORT="$PORT" JWT_SECRET="${JWT_SECRET:-dev}" \
   "$BINARY" serve &
 SERVER_PID=$!
 

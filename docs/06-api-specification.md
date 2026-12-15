@@ -2,7 +2,7 @@
 
 Interactive OpenAPI docs are served at `/api/docs`. Principal surfaces:
 
-## HTTP API (`backers serve`, default `:8080`)
+## HTTP API (`open-base serve`, default `:8080`)
 
 - `POST /api/auth/register`, `POST /api/auth/login` → JWT
 - `/api/collections`, `/api/collections/{name}/records[/{id}]` — CRUD +
@@ -14,15 +14,15 @@ Interactive OpenAPI docs are served at `/api/docs`. Principal surfaces:
   `/parse`) — JSON `{dbml, formats}` or multipart `file`
 - `GET /api/health`
 
-## MCP tools (`backers mcp serve`)
+## MCP tools (`open-base mcp serve`)
 
-`backers_health`, `backers_collections_list/create/delete`,
-`backers_records_list/get/create/update/delete`, `backers_export`,
-`backers_import`, `backers_dbml_sql/mermaid/svg/parse`; with
-`--kv HOST:PORT` additionally `backers_kv_*` (ping/set/get/del/keys/ttl/
+`open_base_health`, `open_base_collections_list/create/delete`,
+`open_base_records_list/get/create/update/delete`, `open_base_export`,
+`open_base_import`, `open_base_dbml_sql/mermaid/svg/parse`; with
+`--kv HOST:PORT` additionally `open_base_kv_*` (ping/set/get/del/keys/ttl/
 expire) proxied over the KV wire protocol.
 
-## KV TCP (`backers kv`)
+## KV TCP (`open-base kv`)
 
 Redis-style text protocol listener (`kvproto`) fronting `CacheStore`.
 

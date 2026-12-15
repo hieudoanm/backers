@@ -1,9 +1,9 @@
 # AGENTS.md — /app
 
-`@backers/app` — live demo SPA for the Backers BaaS: Next.js 16 (App Router)
+`@open-base/app` — live demo SPA for the OpenBase BaaS: Next.js 16 (App Router)
 
-- Tailwind CSS v4 + DaisyUI, powered by `@backers/sdk` (`workspace:*`) — the
-  Rust SDK in `crates/backers-sdk` compiled to WASM. See the root
+- Tailwind CSS v4 + DaisyUI, powered by `@open-base/sdk` (`workspace:*`) — the
+  Rust SDK in `crates/open-base-sdk` compiled to WASM. See the root
   [`AGENTS.md`](../../AGENTS.md) and `packages/landing/AGENTS.md` for shared
   conventions.
 
@@ -14,8 +14,8 @@
 | `src/app/page.tsx`           | Landing: feature cards + quickstart                                       |
 | `src/app/login/page.tsx`     | Register/login, email OTP, MFA challenge                                  |
 | `src/app/dashboard/page.tsx` | Tab shell — records / collections / realtime / files                      |
-| `src/app/globals.css`        | Tailwind + DaisyUI `backers` theme (same palette as landing)              |
-| `src/lib/backers.ts`         | SDK singleton; token persisted under `backers_demo_token`                 |
+| `src/app/globals.css`        | Tailwind + DaisyUI `open-base` theme (same palette as landing)            |
+| `src/lib/open-base.ts`       | SDK singleton; token persisted under `open_base_demo_token`               |
 | `src/lib/format.ts`          | Pure display helpers (`shortId`, `timeAgo`, `tryParseJson`) — unit-tested |
 | `src/components/dashboard/`  | `RecordsTab`, `CollectionsTab`, `RealtimeTab`, `FilesTab`                 |
 
@@ -30,17 +30,17 @@ npm run typecheck    # tsc --noEmit
 npm test             # vitest run (src/**/*.test.ts)
 ```
 
-Requires a running server: `backers serve` on `:8090` (override with
-`NEXT_PUBLIC_BACKERS_URL`). There is no bootstrap superuser — grant admin via
+Requires a running server: `open-base serve` on `:8090` (override with
+`NEXT_PUBLIC_OPEN_BASE_URL`). There is no bootstrap superuser — grant admin via
 `POST /api/permissions` (see README for the curl). Run
-`pnpm --filter @backers/sdk build` (wasm-pack) before `pnpm dev`/`build`.
+`pnpm --filter @open-base/sdk build` (wasm-pack) before `pnpm dev`/`build`.
 
 ## Conventions
 
 - **DaisyUI + Tailwind only** — same rules as landing: utilities in `className`,
-  `data-theme="backers"`, no custom CSS, no new fonts.
-- All data access goes through `getBackers()` from `src/lib/backers.ts` — never
-  instantiate `Backers` elsewhere or fetch `/api/*` directly.
+  `data-theme="open-base"`, no custom CSS, no new fonts.
+- All data access goes through `getOpenBase()` from `src/lib/open-base.ts` —
+  never instantiate `OpenBase` elsewhere or fetch `/api/*` directly.
 - Components are `'use client'` — the whole app is a client SPA; keep server
   components out unless a page genuinely needs SSR.
 - `react-hooks/set-state-in-effect` is disabled in `eslint.config.mjs`

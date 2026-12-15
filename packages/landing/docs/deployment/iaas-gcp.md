@@ -8,21 +8,21 @@ Heroku/App Runner.
 
 ```sh
 # e2-small is plenty for a single-node BaaS
-gcloud compute instances create backers \
+gcloud compute instances create open-base \
   --zone=us-central1-a --machine-type=e2-small \
   --image-family=debian-12 --image-project=debian-cloud \
   --boot-disk-size=20GB
 
-gcloud compute ssh backers --zone=us-central1-a
+gcloud compute ssh open-base --zone=us-central1-a
 # on the VM:
 sudo apt-get update && sudo apt-get install -y docker.io
 sudo usermod -aG docker $USER   # re-login
 
-docker run -d --name backers --restart unless-stopped \
+docker run -d --name open-base --restart unless-stopped \
   -p 8080:8080 \
   -e JWT_SECRET="$(openssl rand -hex 32)" \
-  -v backers-data:/data \
-  ghcr.io/hieudoanm/backers:latest
+  -v open-base-data:/data \
+  ghcr.io/hieudoanm/open.base:latest
 ```
 
 The boot disk is persistent — snapshot it (`gcloud compute snapshots create`) or
@@ -36,8 +36,8 @@ node is the intended deployment model.
 ## Cloud Run (quick, ephemeral)
 
 ```sh
-gcloud run deploy backers \
-  --image ghcr.io/hieudoanm/backers:latest \
+gcloud run deploy open-base \
+  --image ghcr.io/hieudoanm/open.base:latest \
   --region us-central1 \
   --port 8080 \
   --set-env-vars JWT_SECRET="$(openssl rand -hex 32)" \

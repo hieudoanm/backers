@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Install backers from the latest GitHub release, or build from
+# install.sh — Install open-base from the latest GitHub release, or build from
 # source if no prebuilt binary is published.
 #
 # Usage:
@@ -8,10 +8,10 @@
 #   INSTALL_DIR=/usr/local/bin ./scripts/install.sh
 set -euo pipefail
 
-REPO="hieudoanm/backers"
+REPO="hieudoanm/open.base"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
-echo "Installing backers..."
+echo "Installing open-base..."
 
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
 ARCH="$(uname -m)"
@@ -26,17 +26,17 @@ case "$OS" in
     *)      TRIPLE="${ARCH}-pc-windows-msvc" ;;
 esac
 
-BINARY_URL="https://github.com/${REPO}/releases/latest/download/cli-backers-${TRIPLE}"
+BINARY_URL="https://github.com/${REPO}/releases/latest/download/cli-open-base-${TRIPLE}"
 [[ "$OS" != "linux" && "$OS" != "darwin" ]] && BINARY_URL="${BINARY_URL}.exe"
 
 if command -v curl >/dev/null 2>&1; then
-    if curl -fsSL "$BINARY_URL" -o /tmp/backers 2>/dev/null; then
-        chmod +x /tmp/backers
+    if curl -fsSL "$BINARY_URL" -o /tmp/open-base 2>/dev/null; then
+        chmod +x /tmp/open-base
         mkdir -p "$INSTALL_DIR"
-        install -m 0755 /tmp/backers "$INSTALL_DIR/backers"
-        rm -f /tmp/backers
-        echo "backers installed to ${INSTALL_DIR}/backers"
-        "$INSTALL_DIR/backers" --help >/dev/null
+        install -m 0755 /tmp/open-base "$INSTALL_DIR/open-base"
+        rm -f /tmp/open-base
+        echo "open-base installed to ${INSTALL_DIR}/open-base"
+        "$INSTALL_DIR/open-base" --help >/dev/null
         exit 0
     fi
 fi
@@ -49,10 +49,10 @@ fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 cd "$TMP_DIR"
-git clone --depth 1 "https://github.com/${REPO}.git" backers
-cd backers
-cargo build --release -p backers
+git clone --depth 1 "https://github.com/${REPO}.git" open-base
+cd open-base
+cargo build --release -p open-base
 mkdir -p "$INSTALL_DIR"
-install -m 0755 target/release/backers "$INSTALL_DIR/backers"
-echo "backers installed to ${INSTALL_DIR}/backers"
-"$INSTALL_DIR/backers" --help >/dev/null
+install -m 0755 target/release/open-base "$INSTALL_DIR/open-base"
+echo "open-base installed to ${INSTALL_DIR}/open-base"
+"$INSTALL_DIR/open-base" --help >/dev/null

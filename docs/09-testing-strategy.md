@@ -2,7 +2,7 @@
 
 - **Unit tests** live in per-module `tests/` dirs next to the code
   (`src/db/tests/`, `src/app/tests/`, …); files kept ≲200 lines.
-- **End-to-end** — `crates/backers/tests/api/` builds the real binary and
+- **End-to-end** — `crates/open-base/tests/api/` builds the real binary and
   exercises the HTTP surface.
 - **Crate isolation** — dependency rules (core ← server/kv; mcp ← core) are
   enforced by the acyclic graph and clippy.

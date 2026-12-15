@@ -290,130 +290,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "backers"
-version = "0.0.1"
-dependencies = [
- "backers-core",
- "backers-dbml",
- "backers-kv",
- "backers-mcp",
- "backers-server",
- "chrono",
- "reqwest",
- "serde_json",
- "tokio",
- "totp-rs",
- "uuid",
-]
-
-[[package]]
-name = "backers-core"
-version = "0.0.1"
-dependencies = [
- "axum",
- "chrono",
- "deadpool",
- "rusqlite",
- "serde",
- "serde_json",
- "uuid",
-]
-
-[[package]]
-name = "backers-dbml"
-version = "0.0.1"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "backers-kv"
-version = "0.0.1"
-dependencies = [
- "backers-core",
- "chrono",
- "deadpool",
- "rusqlite",
- "serde_json",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "backers-mcp"
-version = "0.0.1"
-dependencies = [
- "backers-core",
- "backers-dbml",
- "rusqlite",
- "serde",
- "serde_json",
- "tempfile",
- "uuid",
-]
-
-[[package]]
-name = "backers-sdk"
-version = "0.0.1"
-dependencies = [
- "futures-util",
- "js-sys",
- "reqwest",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-tungstenite 0.30.0",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
-name = "backers-server"
-version = "0.0.1"
-dependencies = [
- "aes-gcm",
- "axum",
- "backers-core",
- "backers-dbml",
- "backers-kv",
- "bcrypt",
- "chrono",
- "criterion",
- "cron",
- "deadpool",
- "futures",
- "hex",
- "hmac",
- "http-body-util",
- "image",
- "infer",
- "jsonwebtoken",
- "lettre",
- "mime_guess",
- "multer",
- "rand 0.10.5",
- "reqwest",
- "rquickjs",
- "rusqlite",
- "rust-embed",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "tokio",
- "tokio-stream",
- "tokio-tungstenite 0.30.0",
- "totp-rs",
- "tower",
- "tower-http 0.7.1",
- "uuid",
-]
-
-[[package]]
 name = "base16ct"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -596,9 +472,9 @@ dependencies = [
 
 [[package]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "iana-time-zone",
  "js-sys",
@@ -2326,6 +2202,130 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e"
 
 [[package]]
+name = "open-base"
+version = "0.0.1"
+dependencies = [
+ "chrono",
+ "open-base-core",
+ "open-base-dbml",
+ "open-base-kv",
+ "open-base-mcp",
+ "open-base-server",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "totp-rs",
+ "uuid",
+]
+
+[[package]]
+name = "open-base-core"
+version = "0.0.1"
+dependencies = [
+ "axum",
+ "chrono",
+ "deadpool",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
+name = "open-base-dbml"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "open-base-kv"
+version = "0.0.1"
+dependencies = [
+ "chrono",
+ "deadpool",
+ "open-base-core",
+ "rusqlite",
+ "serde_json",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "open-base-mcp"
+version = "0.0.1"
+dependencies = [
+ "open-base-core",
+ "open-base-dbml",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "uuid",
+]
+
+[[package]]
+name = "open-base-sdk"
+version = "0.0.1"
+dependencies = [
+ "futures-util",
+ "js-sys",
+ "reqwest",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-tungstenite 0.30.0",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "open-base-server"
+version = "0.0.1"
+dependencies = [
+ "aes-gcm",
+ "axum",
+ "bcrypt",
+ "chrono",
+ "criterion",
+ "cron",
+ "deadpool",
+ "futures",
+ "hex",
+ "hmac",
+ "http-body-util",
+ "image",
+ "infer",
+ "jsonwebtoken",
+ "lettre",
+ "mime_guess",
+ "multer",
+ "open-base-core",
+ "open-base-dbml",
+ "open-base-kv",
+ "rand 0.10.5",
+ "reqwest",
+ "rquickjs",
+ "rusqlite",
+ "rust-embed",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tokio",
+ "tokio-stream",
+ "tokio-tungstenite 0.30.0",
+ "totp-rs",
+ "tower",
+ "tower-http 0.7.1",
+ "uuid",
+]
+
+[[package]]
 name = "openssl"
 version = "0.10.82"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3753,9 +3753,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
 dependencies = [
  "bytes",
  "libc",
