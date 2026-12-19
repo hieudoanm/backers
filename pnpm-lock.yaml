@@ -210,8 +210,8 @@ importers:
   crates/open-base-sdk:
     devDependencies:
       wasm-pack:
-        specifier: 0.15.1
-        version: 0.15.1
+        specifier: 0.15.2
+        version: 0.15.2
 
   packages/app:
     dependencies:
@@ -3133,8 +3133,8 @@ packages:
     resolution: {integrity: sha512-4Nsy8K5Tr6SPDH9jhKJOHf7ChDrc1zufZTVSF7x72hwuEXBqxqk9G6cK+K2NRUtB3iELRJqjXb4JPDMBjMTl2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  wasm-pack@0.15.1:
-    resolution: {integrity: sha512-PF9zzc5tBVwN0E4Vff9o4hXWbg2VMt8YBhA0CiJ+T98cn2i1ElXSs9Hww6ZCWOVn+Kke3WMSPNXDdlMn7DXvnA==}
+  wasm-pack@0.15.2:
+    resolution: {integrity: sha512-Yh6K+QdOmFRPCYVA2PXmFSccjyXV1rLAMGJ8sPrQpc6FyDK2Y791UEHPjzWiK5iw3BtM+o5zPFqecnq8jvv1MQ==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -6033,7 +6033,7 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  wasm-pack@0.15.1:
+  wasm-pack@0.15.2:
     dependencies:
       tar: 7.5.24
 

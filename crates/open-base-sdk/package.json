@@ -30,6 +30,6 @@
     "url": "https://hieudoanm.github.io"
   },
   "devDependencies": {
-    "wasm-pack": "0.15.1"
+    "wasm-pack": "0.15.2"
   }
 }
