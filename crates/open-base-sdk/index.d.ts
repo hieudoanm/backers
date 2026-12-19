@@ -276,6 +276,13 @@ export declare class HttpJs {
   readonly authToken: string | undefined;
   /** Base URL the client was configured with. */
   readonly baseUrl: string;
+  /** Sends an authenticated JSON request to any `/api/*` endpoint. */
+  request(method: string, path: string, body?: unknown): Promise<unknown>;
+  get(path: string): Promise<unknown>;
+  post(path: string, body?: unknown): Promise<unknown>;
+  patch(path: string, body?: unknown): Promise<unknown>;
+  put(path: string, body?: unknown): Promise<unknown>;
+  delete(path: string): Promise<unknown>;
 }
 
 export declare class AuthJs {

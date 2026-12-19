@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'OpenBase Demo',
   description:
-    'Live demo of the OpenBase BaaS — auth, records, realtime, files.',
+    'OpenBase Studio — auth, database, storage, realtime, functions and operations.',
 };
 
 export default function RootLayout({

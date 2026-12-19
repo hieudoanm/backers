@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
       '*.css': {
         loaders: ['@tailwindcss/turbopack'],
       },
+      '*.wasm': {
+        type: 'wasm',
+      },
     },
   },
 };

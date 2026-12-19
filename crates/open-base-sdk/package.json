@@ -5,7 +5,7 @@
   "description": "Rust client SDK for the OpenBase BaaS — auth, records, files, realtime, flags, functions. Compiles to wasm32 for Node/browser usage.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": true,
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -28,5 +28,8 @@
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",
     "url": "https://hieudoanm.github.io"
+  },
+  "devDependencies": {
+    "wasm-pack": "0.15.1"
   }
 }

@@ -58,6 +58,10 @@ build`.
 - `url_encode` in `records.rs` is the shared `encodeURIComponent` port —
   reuse it for path segments and query values.
 - Errors are explicit `Result<T, OpenBaseError>`; no panics on I/O.
+- JS-facing serialization must stay JSON-compatible
+  (`serde_wasm_bindgen::Serializer::json_compatible()` in `to_js`); the default
+  serializer emits nested `serde_json::Value` objects as JS `Map`s, which the
+  app cannot consume as plain JSON objects.
 - `cargo clippy -p open-base-sdk --all-targets -- -D warnings` and `cargo fmt`
   must stay clean on **both** targets.
 

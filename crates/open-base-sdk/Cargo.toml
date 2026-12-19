@@ -38,5 +38,5 @@ web-sys = { version = "=0.3.107", features = [
     "Event", "console",
 ] }
 
-[dev-dependencies]
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

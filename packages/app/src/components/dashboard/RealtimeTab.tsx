@@ -19,6 +19,9 @@ export default function RealtimeTab() {
   const [events, setEvents] = useState<LogEntry[]>([]);
   const [connected, setConnected] = useState(false);
   const [presenceChannel, setPresenceChannel] = useState('demo:room');
+  const [presenceState, setPresenceState] = useState('{"demo":true}');
+  const [presenceJoined, setPresenceJoined] = useState(false);
+  const [eventQuery, setEventQuery] = useState('');
   const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,11 +65,40 @@ export default function RealtimeTab() {
     setSelected(name);
   }
 
+  function parsePresenceState(): unknown {
+    try {
+      return JSON.parse(presenceState || '{}') as unknown;
+    } catch {
+      return { demo: true };
+    }
+  }
+
   async function joinPresence() {
     await getOpenBase().realtime.presenceJoin(presenceChannel, {
-      state: { demo: true },
+      state: parsePresenceState(),
     });
+    setPresenceJoined(true);
   }
+
+  async function updatePresence() {
+    await getOpenBase().realtime.presenceUpdate(
+      presenceChannel,
+      parsePresenceState()
+    );
+  }
+
+  async function leavePresence() {
+    await getOpenBase().realtime.presenceLeave(presenceChannel);
+    setPresenceJoined(false);
+  }
+
+  const visibleEvents = eventQuery.trim()
+    ? events.filter((entry) =>
+        JSON.stringify(entry.event)
+          .toLowerCase()
+          .includes(eventQuery.toLowerCase())
+      )
+    : events;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
@@ -120,38 +152,81 @@ export default function RealtimeTab() {
                 onChange={(e) => setPresenceChannel(e.target.value)}
               />
             </fieldset>
-            <button
-              className="btn btn-outline btn-sm"
-              onClick={() => void joinPresence()}>
-              Join channel
-            </button>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend text-xs">State JSON</legend>
+              <textarea
+                className="textarea textarea-sm border-base-300 h-20 font-mono text-xs"
+                value={presenceState}
+                onChange={(e) => setPresenceState(e.target.value)}
+              />
+            </fieldset>
+            <div className="flex flex-wrap gap-1">
+              {!presenceJoined ? (
+                <button
+                  className="btn btn-outline btn-sm"
+                  onClick={() => void joinPresence()}>
+                  Join channel
+                </button>
+              ) : (
+                <>
+                  <button
+                    className="btn btn-outline btn-xs"
+                    onClick={() => void updatePresence()}>
+                    Update state
+                  </button>
+                  <button
+                    className="btn btn-error btn-outline btn-xs"
+                    onClick={() => void leavePresence()}>
+                    Leave
+                  </button>
+                </>
+              )}
+            </div>
             <p className="text-base-content/50 text-xs">
-              Open this page in two tabs to see join/state/leave events.
+              Open this page in two browser windows to see join/state/leave
+              events.
             </p>
           </div>
         </div>
       </div>
 
-      <div
-        ref={logRef}
-        className="rounded-box border-base-300 bg-neutral text-neutral-content h-[32rem] overflow-y-auto border p-3 font-mono text-xs">
-        {events.length === 0 && (
-          <p className="text-neutral-content/50">
-            Waiting for events — create/update/delete a record in the Records
-            tab.
-          </p>
-        )}
-        {events.map((e, i) => (
-          <div key={i} className="border-neutral-content/10 mb-2 border-b pb-2">
-            <span className="text-neutral-content/50">
-              {new Date(e.at).toLocaleTimeString()} ·{' '}
-              {timeAgo(new Date(e.at).toISOString())}
-            </span>
-            <pre className="break-all whitespace-pre-wrap">
-              {JSON.stringify(e.event, null, 2)}
-            </pre>
-          </div>
-        ))}
+      <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex gap-2">
+          <input
+            className="input input-sm border-base-300 flex-1 font-mono"
+            placeholder="filter event JSON"
+            value={eventQuery}
+            onChange={(e) => setEventQuery(e.target.value)}
+          />
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => setEvents([])}>
+            Clear
+          </button>
+        </div>
+        <div
+          ref={logRef}
+          className="rounded-box border-base-300 bg-neutral text-neutral-content h-[32rem] overflow-y-auto border p-3 font-mono text-xs">
+          {visibleEvents.length === 0 && (
+            <p className="text-neutral-content/50">
+              Waiting for events — create/update/delete a record in the Records
+              tab.
+            </p>
+          )}
+          {visibleEvents.map((e, i) => (
+            <div
+              key={i}
+              className="border-neutral-content/10 mb-2 border-b pb-2">
+              <span className="text-neutral-content/50">
+                {new Date(e.at).toLocaleTimeString()} ·{' '}
+                {timeAgo(new Date(e.at).toISOString())}
+              </span>
+              <pre className="break-all whitespace-pre-wrap">
+                {JSON.stringify(e.event, null, 2)}
+              </pre>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

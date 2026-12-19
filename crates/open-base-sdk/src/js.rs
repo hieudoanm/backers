@@ -28,7 +28,8 @@ use crate::types::{
 type JsResult<T> = std::result::Result<T, JsValue>;
 
 fn to_js<T: Serialize>(v: &T) -> JsResult<JsValue> {
-    serde_wasm_bindgen::to_value(v).map_err(|e| JsValue::from_str(&e.to_string()))
+    v.serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .map_err(|e| JsValue::from_str(&e.to_string()))
 }
 
 fn from_js<T: DeserializeOwned>(v: JsValue) -> JsResult<T> {
@@ -180,6 +181,43 @@ impl HttpJs {
     #[wasm_bindgen(getter, js_name = baseUrl)]
     pub fn base_url_js(&self) -> String {
         self.inner.base_url()
+    }
+
+    /// Sends an authenticated JSON request to any `/api/*` endpoint.
+    /// `body` may be `undefined`/`null` for methods without a payload.
+    pub async fn request(&self, method: &str, path: &str, body: JsValue) -> JsResult<JsValue> {
+        let body = opt_js::<Value>(body)?.map(crate::http::Body::Json);
+        let value = self
+            .inner
+            .request(method, path, body, &HashMap::new())
+            .await
+            .map_err(reject)?;
+        to_js(&value)
+    }
+
+    /// `GET path` — convenience wrapper around `request`.
+    pub async fn get(&self, path: &str) -> JsResult<JsValue> {
+        self.request("GET", path, JsValue::UNDEFINED).await
+    }
+
+    /// `POST path` with a JSON body.
+    pub async fn post(&self, path: &str, body: JsValue) -> JsResult<JsValue> {
+        self.request("POST", path, body).await
+    }
+
+    /// `PATCH path` with a JSON body.
+    pub async fn patch(&self, path: &str, body: JsValue) -> JsResult<JsValue> {
+        self.request("PATCH", path, body).await
+    }
+
+    /// `PUT path` with a JSON body.
+    pub async fn put(&self, path: &str, body: JsValue) -> JsResult<JsValue> {
+        self.request("PUT", path, body).await
+    }
+
+    /// `DELETE path`; resolves to `null` for the usual empty response.
+    pub async fn delete(&self, path: &str) -> JsResult<JsValue> {
+        self.request("DELETE", path, JsValue::UNDEFINED).await
     }
 }
 

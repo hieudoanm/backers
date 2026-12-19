@@ -52,6 +52,7 @@ fn lock<'a, T>(m: &'a Mutex<T>) -> std::sync::MutexGuard<'a, T> {
 }
 
 impl RealtimeClient {
+    #[allow(clippy::arc_with_non_send_sync)]
     pub(crate) fn new(http: HttpClient) -> Self {
         RealtimeClient {
             http,

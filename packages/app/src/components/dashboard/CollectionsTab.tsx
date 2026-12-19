@@ -3,6 +3,7 @@
 import type { Collection } from '@open-base/sdk';
 import { useCallback, useEffect, useState } from 'react';
 import { getOpenBase } from '@/lib/open-base';
+import { JsonPreview } from './ui';
 
 const EMPTY_RULES = {
   list_rule: '',
@@ -11,6 +12,35 @@ const EMPTY_RULES = {
   update_rule: '',
   delete_rule: '',
 };
+
+const SCHEMA_TEMPLATES = {
+  basic: {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      published: { type: 'boolean' },
+    },
+    required: ['title'],
+  },
+  relations: {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      author: { type: 'string', description: 'users record id' },
+      comments: { type: 'array', items: { type: 'string' } },
+    },
+  },
+  ecommerce: {
+    type: 'object',
+    properties: {
+      sku: { type: 'string' },
+      price: { type: 'number', minimum: 0 },
+      inventory: { type: 'integer', minimum: 0 },
+      status: { enum: ['draft', 'live', 'archived'] },
+    },
+    required: ['sku', 'price'],
+  },
+} as const;
 
 export default function CollectionsTab() {
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -46,9 +76,18 @@ export default function CollectionsTab() {
     setError('');
   }
 
+  function schemaPreview(): unknown {
+    try {
+      return JSON.parse(schema || '{}') as unknown;
+    } catch {
+      return null;
+    }
+  }
+
   async function save() {
     setError('');
     try {
+      JSON.parse(schema || '{}');
       if (editing) {
         await getOpenBase().collections.update(editing.name, {
           schema,
@@ -156,11 +195,40 @@ export default function CollectionsTab() {
           <fieldset className="fieldset">
             <legend className="fieldset-legend">JSON schema (optional)</legend>
             <textarea
-              className="textarea border-base-300 h-20 font-mono text-xs"
+              className="textarea border-base-300 h-28 font-mono text-xs"
               value={schema}
               onChange={(e) => setSchema(e.target.value)}
             />
           </fieldset>
+          <div className="flex flex-wrap gap-1">
+            {(
+              Object.keys(SCHEMA_TEMPLATES) as (keyof typeof SCHEMA_TEMPLATES)[]
+            ).map((key) => (
+              <button
+                key={key}
+                type="button"
+                className="btn btn-outline btn-xs"
+                onClick={() =>
+                  setSchema(JSON.stringify(SCHEMA_TEMPLATES[key], null, 2))
+                }>
+                {key} template
+              </button>
+            ))}
+          </div>
+          <details className="text-xs">
+            <summary className="cursor-pointer font-semibold">
+              Schema preview and rule syntax
+            </summary>
+            <JsonPreview
+              value={schemaPreview() ?? { error: 'invalid JSON schema' }}
+            />
+            <p className="text-base-content/60 mt-2">
+              Rules can reference record fields directly and auth context as
+              <code>@request.auth.id</code>. Example:{' '}
+              <code>owner = @request.auth.id</code>. Empty rules allow access;
+              use explicit expressions for tenant isolation.
+            </p>
+          </details>
           {(
             [
               'list_rule',

@@ -85,6 +85,16 @@ describe('RecordsTab', () => {
     );
   });
 
+  it('expands a full record preview without editing it', async () => {
+    render(<RecordsTab />);
+    await selectPosts();
+
+    fireEvent.click(screen.getByRole('button', { name: 'inspect' }));
+
+    expect(await screen.findByText(/"created_at"/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'hide' })).toBeTruthy();
+  });
+
   it('creates a record from JSON and reloads', async () => {
     render(<RecordsTab />);
     await selectPosts();

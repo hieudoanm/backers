@@ -13,7 +13,12 @@ export function makeOpenBaseStub() {
 
   const raw = {
     http: {
+      request: vi.fn(),
+      get: vi.fn(),
       post: vi.fn(),
+      patch: vi.fn(),
+      put: vi.fn(),
+      delete: vi.fn(),
       baseUrl: 'http://test',
       authToken: 'tok',
     },
@@ -37,6 +42,20 @@ export function makeOpenBaseStub() {
       download: vi.fn(),
       fileToken: vi.fn(),
       deleteFile: vi.fn().mockResolvedValue(undefined),
+    },
+    functions: {
+      list: vi.fn().mockResolvedValue([]),
+      upsert: vi.fn().mockResolvedValue({ name: 'hello', code: '' }),
+      remove: vi.fn().mockResolvedValue(undefined),
+      invoke: vi.fn().mockResolvedValue({ ok: true }),
+    },
+    flags: {
+      list: vi.fn().mockResolvedValue([]),
+      get: vi.fn(),
+      upsert: vi.fn().mockResolvedValue({ name: 'flag' }),
+      update: vi.fn().mockResolvedValue({ name: 'flag' }),
+      remove: vi.fn().mockResolvedValue(undefined),
+      evaluate: vi.fn().mockResolvedValue({}),
     },
     realtime: {
       connect: vi.fn().mockResolvedValue(undefined),

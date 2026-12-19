@@ -3,7 +3,9 @@
 import type { Bucket, FileRecord } from '@open-base/sdk';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getOpenBase } from '@/lib/open-base';
+import { errorMessage } from '@/lib/api';
 import { timeAgo } from '@/lib/format';
+import { CopyButton, Empty, ErrorAlert, Field, JsonPreview, Panel } from './ui';
 
 export default function FilesTab() {
   const [buckets, setBuckets] = useState<Bucket[]>([]);
@@ -11,6 +13,8 @@ export default function FilesTab() {
   const [files, setFiles] = useState<FileRecord[]>([]);
   const [newBucket, setNewBucket] = useState('');
   const [isPublic, setIsPublic] = useState(false);
+  const [selected, setSelected] = useState<FileRecord | null>(null);
+  const [tokenUrl, setTokenUrl] = useState('');
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -20,7 +24,7 @@ export default function FilesTab() {
       setBuckets(bs);
       setBucket((cur) => cur || bs[0]?.name || '');
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
     }
   }, []);
 
@@ -30,7 +34,7 @@ export default function FilesTab() {
       const page = await getOpenBase().files.listFiles(bucket);
       setFiles(page.files);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
     }
   }, [bucket]);
 
@@ -39,6 +43,8 @@ export default function FilesTab() {
   }, [loadBuckets]);
 
   useEffect(() => {
+    setSelected(null);
+    setTokenUrl('');
     void loadFiles();
   }, [loadFiles]);
 
@@ -51,7 +57,21 @@ export default function FilesTab() {
       setIsPublic(false);
       await loadBuckets();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
+    }
+  }
+
+  async function deleteBucket(name: string) {
+    if (!window.confirm(`Delete bucket ${name} and its file metadata?`)) return;
+    try {
+      await getOpenBase().files.deleteBucket(name);
+      if (bucket === name) {
+        setBucket('');
+        setFiles([]);
+      }
+      await loadBuckets();
+    } catch (e) {
+      setError(errorMessage(e));
     }
   }
 
@@ -63,94 +83,104 @@ export default function FilesTab() {
       if (fileInput.current) fileInput.current.value = '';
       await loadFiles();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
     }
   }
 
   async function remove(f: FileRecord) {
     try {
       await getOpenBase().files.deleteFile(bucket, f.id);
+      if (selected?.id === f.id) setSelected(null);
       await loadFiles();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(errorMessage(e));
     }
   }
 
+  async function issueToken(f: FileRecord) {
+    setError('');
+    try {
+      const token = await getOpenBase().files.fileToken(bucket, f.id, {});
+      setSelected(f);
+      setTokenUrl(getOpenBase().files.downloadUrl(bucket, f.id, token.token));
+    } catch (e) {
+      setError(errorMessage(e));
+    }
+  }
+
+  const selectedBucket = buckets.find((b) => b.name === bucket);
+
   return (
-    <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+    <div className="grid gap-6 xl:grid-cols-[300px_1fr_320px]">
       <div className="flex flex-col gap-4">
-        <div className="card border-base-300 bg-base-100 border">
-          <div className="card-body gap-2 p-4">
-            <h2 className="card-title text-base">Buckets</h2>
-            {buckets.map((b) => (
+        <Panel title="Buckets">
+          {buckets.map((b) => (
+            <div key={b.name} className="flex items-center gap-1">
               <button
-                key={b.name}
-                className={`btn btn-ghost justify-start ${bucket === b.name ? 'btn-active' : ''}`}
+                className={`btn btn-ghost flex-1 justify-start ${bucket === b.name ? 'btn-active' : ''}`}
                 onClick={() => setBucket(b.name)}>
                 {b.name}
                 {b.is_public && (
                   <span className="badge badge-xs badge-success">public</span>
                 )}
               </button>
-            ))}
-            {buckets.length === 0 && (
-              <p className="text-base-content/60 text-sm">No buckets yet.</p>
-            )}
-          </div>
-        </div>
+              <button
+                className="btn btn-ghost btn-xs text-error"
+                onClick={() => void deleteBucket(b.name)}>
+                del
+              </button>
+            </div>
+          ))}
+          {buckets.length === 0 && (
+            <p className="text-base-content/60 text-sm">No buckets yet.</p>
+          )}
+        </Panel>
 
-        <div className="card border-base-300 bg-base-100 border">
-          <div className="card-body gap-2 p-4">
-            <h2 className="card-title text-base">New bucket</h2>
+        <Panel title="New bucket">
+          <input
+            className="input input-sm border-base-300 font-mono"
+            placeholder="avatars"
+            value={newBucket}
+            onChange={(e) => setNewBucket(e.target.value)}
+          />
+          <label className="flex items-center gap-2 text-sm">
             <input
-              className="input input-sm border-base-300 font-mono"
-              placeholder="avatars"
-              value={newBucket}
-              onChange={(e) => setNewBucket(e.target.value)}
+              type="checkbox"
+              className="checkbox checkbox-sm"
+              checked={isPublic}
+              onChange={(e) => setIsPublic(e.target.checked)}
             />
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                className="checkbox checkbox-sm"
-                checked={isPublic}
-                onChange={(e) => setIsPublic(e.target.checked)}
-              />
-              Public (no auth/token needed to download)
-            </label>
-            <button
-              className="btn btn-primary btn-sm"
-              onClick={() => void createBucket()}>
-              Create
-            </button>
-          </div>
-        </div>
+            Public (no auth/token needed to download)
+          </label>
+          <button
+            className="btn btn-primary btn-sm"
+            onClick={() => void createBucket()}>
+            Create
+          </button>
+        </Panel>
       </div>
 
       <div className="flex flex-col gap-4">
         {bucket ? (
           <>
-            <div className="card border-base-300 bg-base-100 border">
-              <div className="card-body gap-2 p-4">
-                <h2 className="card-title text-base">Upload to {bucket}</h2>
-                <input
-                  ref={fileInput}
-                  type="file"
-                  className="file-input file-input-sm border-base-300"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) void upload(f);
-                  }}
-                />
-                {error && (
-                  <div className="alert alert-error py-2 text-sm">{error}</div>
-                )}
-              </div>
-            </div>
+            <Panel title={`Upload to ${bucket}`}>
+              <input
+                ref={fileInput}
+                type="file"
+                className="file-input file-input-sm border-base-300"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void upload(f);
+                }}
+              />
+              <ErrorAlert error={error} />
+            </Panel>
 
             <div className="rounded-box border-base-300 bg-base-100 overflow-x-auto border">
               <table className="table">
                 <thead>
                   <tr>
+                    <th>Preview</th>
                     <th>Filename</th>
                     <th>Type</th>
                     <th>Size</th>
@@ -159,47 +189,112 @@ export default function FilesTab() {
                   </tr>
                 </thead>
                 <tbody>
-                  {files.map((f) => (
-                    <tr key={f.id}>
-                      <td className="font-mono text-sm">{f.filename}</td>
-                      <td className="text-xs">{f.mime_type}</td>
-                      <td className="text-xs">
-                        {(f.size / 1024).toFixed(1)} KB
-                      </td>
-                      <td className="text-xs">{timeAgo(f.created_at)}</td>
-                      <td className="flex gap-1">
-                        <a
-                          className="btn btn-ghost btn-xs"
-                          href={getOpenBase().files.downloadUrl(bucket, f.id)}
-                          target="_blank"
-                          rel="noreferrer">
-                          open
-                        </a>
-                        <button
-                          className="btn btn-ghost btn-xs text-error"
-                          onClick={() => void remove(f)}>
-                          del
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                  {files.length === 0 && (
-                    <tr>
-                      <td
-                        colSpan={5}
-                        className="text-base-content/50 py-8 text-center">
-                        No files
-                      </td>
-                    </tr>
-                  )}
+                  {files.map((f) => {
+                    const url = getOpenBase().files.downloadUrl(bucket, f.id);
+                    const image =
+                      f.mime_type.startsWith('image/') &&
+                      selectedBucket?.is_public;
+                    return (
+                      <tr
+                        key={f.id}
+                        className={selected?.id === f.id ? 'bg-base-200' : ''}>
+                        <td>
+                          {image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              className="border-base-300 h-10 w-10 rounded border object-cover"
+                              src={url}
+                              alt={f.filename}
+                            />
+                          ) : (
+                            <span className="badge badge-xs badge-ghost">
+                              {f.mime_type.split('/')[0]}
+                            </span>
+                          )}
+                        </td>
+                        <td className="font-mono text-sm">{f.filename}</td>
+                        <td className="text-xs">{f.mime_type}</td>
+                        <td className="text-xs">
+                          {(f.size / 1024).toFixed(1)} KB
+                        </td>
+                        <td className="text-xs">{timeAgo(f.created_at)}</td>
+                        <td className="flex gap-1">
+                          <button
+                            className="btn btn-ghost btn-xs"
+                            onClick={() => {
+                              setSelected(f);
+                              setTokenUrl('');
+                            }}>
+                            inspect
+                          </button>
+                          <a
+                            className="btn btn-ghost btn-xs"
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer">
+                            open
+                          </a>
+                          <button
+                            className="btn btn-ghost btn-xs"
+                            onClick={() => void issueToken(f)}>
+                            token
+                          </button>
+                          <button
+                            className="btn btn-ghost btn-xs text-error"
+                            onClick={() => void remove(f)}>
+                            del
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
+              {files.length === 0 && <Empty>No files</Empty>}
             </div>
           </>
         ) : (
           <div className="alert">Create a bucket on the left.</div>
         )}
       </div>
+
+      <Panel title="File details">
+        {!selected && <Empty>Select a file.</Empty>}
+        {selected && (
+          <>
+            <JsonPreview value={selected} />
+            <Field label="Public/authorized URL">
+              <input
+                className="input input-xs border-base-300 w-full font-mono"
+                readOnly
+                value={
+                  tokenUrl ||
+                  getOpenBase().files.downloadUrl(bucket, selected.id)
+                }
+              />
+            </Field>
+            <div className="flex gap-2">
+              <CopyButton
+                text={
+                  tokenUrl ||
+                  getOpenBase().files.downloadUrl(bucket, selected.id)
+                }
+                label="copy URL"
+              />
+              <button
+                className="btn btn-outline btn-xs"
+                onClick={() => void issueToken(selected)}>
+                new token
+              </button>
+            </div>
+            <p className="text-base-content/60 text-xs">
+              Protected files need a short-lived token. Public bucket files can
+              be opened directly; thumbnails are available at{' '}
+              <code>/thumb</code> for image uploads.
+            </p>
+          </>
+        )}
+      </Panel>
     </div>
   );
 }
